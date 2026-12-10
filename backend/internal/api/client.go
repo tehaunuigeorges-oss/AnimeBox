@@ -103,3 +103,24 @@ func (c *Client) Anime(ctx context.Context, id int) (models.Anime, error) {
 	err := c.get(ctx, fmt.Sprintf("/anime/%d", id), &res)
 	return res.Data, err
 }
+
+// asManga complète les champs que l'API range autrement pour les mangas.
+func asManga(m *models.Anime) {
+	m.Kind = "manga"
+	m.Year = m.Published.Prop.From.Year
+}
+
+func (c *Client) TopManga(ctx context.Context) ([]models.Anime, error) {
+	mangas, err := c.list(ctx, "/top/manga", 4)
+	for i := range mangas {
+		asManga(&mangas[i])
+	}
+	return mangas, err
+}
+
+func (c *Client) Manga(ctx context.Context, id int) (models.Anime, error) {
+	var res models.AnimeDetail
+	err := c.get(ctx, fmt.Sprintf("/manga/%d", id), &res)
+	asManga(&res.Data)
+	return res.Data, err
+}

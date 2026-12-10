@@ -1,0 +1,13 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<form action="/manga/favoris/{{.ID}}" method="post"><button>Ajouter aux favoris</button></form>
+<img src="{{.Images.JPG.LargeImageURL}}" alt="Affiche de {{.Title}}" width="250">
+<p>{{.Type}} - {{.Year}} - {{.Status}} - note {{.Score}}</p>
+{{if .Volumes}}<p>{{.Volumes}} volumes, {{.Chapters}} chapitres</p>{{end}}
+<p>{{range .Authors}}{{.Name}} {{end}}</p>
+<ul>
+  {{range .Genres}}<li>{{.Name}}</li>{{end}}
+</ul>
+<p>{{.Synopsis}}</p>
+<p><a href="/manga">Retour au top manga</a></p>
+{{end}}

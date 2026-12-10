@@ -1,6 +1,7 @@
 package catalog
 
 import (
+	"slices"
 	"strings"
 
 	"backend/internal/models"
@@ -25,7 +26,7 @@ func matches(a models.Anime, query string) bool {
 	if contains(a.Title, query) || contains(a.TitleEnglish, query) {
 		return true
 	}
-	for _, s := range a.Studios {
+	for _, s := range slices.Concat(a.Studios, a.Authors) {
 		if contains(s.Name, query) {
 			return true
 		}

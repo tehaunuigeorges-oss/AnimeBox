@@ -26,6 +26,21 @@ type Anime struct {
 	Synopsis     string  `json:"synopsis"`
 	Genres       []Named `json:"genres"`
 	Studios      []Named `json:"studios"`
+
+	// Champs remplis seulement pour les mangas.
+	Chapters int     `json:"chapters"`
+	Volumes  int     `json:"volumes"`
+	Authors  []Named `json:"authors"`
+	Published struct {
+		Prop struct {
+			From struct {
+				Year int `json:"year"`
+			} `json:"from"`
+		} `json:"prop"`
+	} `json:"published"`
+
+	// Kind vaut "manga" pour un manga et reste vide pour un anime.
+	Kind string `json:"kind,omitempty"`
 }
 
 type AnimeList struct {

@@ -4,13 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AnimeBox</title>
+  <style>
+    .switch { display: inline-block; width: 7rem; padding: 4px; border-radius: 2rem; background: #2b2d6e; color: #fff; text-decoration: none; }
+    .switch span { display: inline-block; width: 4rem; padding: 4px 0; border-radius: 2rem; background: #e63963; text-align: center; }
+    .switch.manga { background: #222; }
+    .switch.manga span { margin-left: 3rem; background: #777; }
+  </style>
 </head>
 <body>
   <header>
-    <nav>
+    {{block "switch" .}}<a class="switch" href="/manga" aria-label="Passer côté manga"><span>Anime</span></a>{{end}}
+    {{block "nav" .}}<nav>
       <a href="/">Accueil</a>
       <a href="/collection">Collection</a>
-    </nav>
+      <a href="/recherche">Recherche</a>
+      <a href="/favoris">Favoris</a>
+      <a href="/a-propos">À propos</a>
+    </nav>{{end}}
   </header>
   <main>{{template "content" .}}</main>
   <footer><p>AnimeBox</p></footer>

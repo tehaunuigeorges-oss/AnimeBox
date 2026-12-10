@@ -1,6 +1,6 @@
 {{define "content"}}
-<h1>Collection</h1>
-<form action="/collection" method="get">
+<h1>{{.Title}}</h1>
+<form action="{{.Action}}" method="get">
   <label>Genre
     <select name="genre">
       <option value="">Tous</option>
@@ -30,10 +30,15 @@
 {{range .Page.Items}}
   <li>
     <img src="{{.Images.JPG.ImageURL}}" alt="" width="100">
-    <a href="/anime/{{.ID}}">{{.Title}}</a>
+    <a href="{{$.ItemPath}}/{{.ID}}">{{.Title}}</a>
   </li>
   {{else}}
-  <li>Aucun anime ne correspond.</li>
+  <li>Aucun résultat ne correspond.</li>
   {{end}}
 </ul>
+<nav aria-label="Pagination">
+  {{if .PrevURL}}<a href="{{.PrevURL}}">Précédent</a>{{end}}
+  <span>Page {{.Page.Number}} sur {{.Page.Total}}</span>
+  {{if .NextURL}}<a href="{{.NextURL}}">Suivant</a>{{end}}
+</nav>
 {{end}}

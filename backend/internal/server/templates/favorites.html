@@ -1,0 +1,13 @@
+{{define "content"}}
+<h1>Favoris</h1>
+<ul>
+  {{range .}}
+  <li>
+    <a href="/{{or .Kind "anime"}}/{{.ID}}">{{.Title}}</a> ({{or .Kind "anime"}})
+    {{if .Kind}}<form action="/manga/favoris/{{.ID}}/supprimer" method="post"><button>Retirer</button></form>{{else}}<form action="/favoris/{{.ID}}/supprimer" method="post"><button>Retirer</button></form>{{end}}
+  </li>
+  {{else}}
+  <li>Aucun favori.</li>
+  {{end}}
+</ul>
+{{end}}

@@ -1,0 +1,17 @@
+{{define "content"}}
+<section style="text-align:center; padding:2rem 1rem">
+  <h1>Nos coups de cœur</h1>
+  <p>Tu as trouvé les deux secrets d'AnimeBox. Voici ce qu'on te conseille.</p>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem">
+    {{range .}}
+    <article style="max-width:250px">
+      <img src="{{.Anime.Images.JPG.LargeImageURL}}" alt="Affiche de {{.Anime.Title}}" width="250">
+      <h2><a href="/anime/{{.Anime.ID}}">{{.Anime.Title}}</a></h2>
+      <p>{{.Word}}</p>
+    </article>
+    {{else}}
+    <p>Les affiches sont indisponibles pour le moment.</p>
+    {{end}}
+  </div>
+</section>
+{{end}}

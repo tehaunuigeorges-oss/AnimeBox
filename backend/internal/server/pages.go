@@ -2,6 +2,7 @@ package server
 
 import (
 	"bytes"
+	"context"
 	"embed"
 	"html/template"
 	"log"
@@ -23,11 +24,21 @@ var (
 	collectionPage = parse("collection.html")
 	errorPage      = parse("error.html")
 	detailPage     = parse("detail.html")
+	mangaDetail    = parse("manga_detail.html", "manga_side.html")
+	mangaList      = parse("collection.html", "manga_side.html")
+	mangaSearch    = parse("search.html", "manga_side.html")
 	searchPage     = parse("search.html")
+	notFoundPage   = parse("notfound.html")
+	aboutPage      = parse("about.html")
 )
 
-func parse(page string) *template.Template {
-	return template.Must(template.ParseFS(files, "templates/layout.html", "templates/"+page))
+// parse assemble le gabarit commun avec les fichiers d'une page.
+func parse(pages ...string) *template.Template {
+	paths := []string{"templates/layout.html"}
+	for _, page := range pages {
+		paths = append(paths, "templates/"+page)
+	}
+	return template.Must(template.ParseFS(files, paths...))
 }
 
 func render(w http.ResponseWriter, tmpl *template.Template, status int, data any) {
@@ -42,7 +53,16 @@ func render(w http.ResponseWriter, tmpl *template.Template, status int, data any
 	buf.WriteTo(w)
 }
 
+func handleAbout(w http.ResponseWriter, r *http.Request) {
+	render(w, aboutPage, http.StatusOK, nil)
+}
+
+type listFunc func(context.Context) ([]models.Anime, error)
+
 type collectionData struct {
+	Title    string
+	Action   string // adresse du formulaire
+	ItemPath string // début de l'adresse d'une fiche
 	Filters catalog.Filters
 	Genres  []string
 	Types   []string
@@ -59,9 +79,9 @@ func pageURL(q url.Values, page int) string {
 	return "?" + values.Encode()
 }
 
-func handleCollection(client *api.Client) http.HandlerFunc {
+func handleCollection(fetch listFunc, tmpl *template.Template, title, action, itemPath string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		animes, err := client.TopAnime(r.Context())
+		animes, err := fetch(r.Context())
 		if err != nil {
 			log.Printf("collection : %v", err)
 			render(w, errorPage, http.StatusBadGateway, "Le service est indisponible, réessayez plus tard.")
@@ -71,6 +91,9 @@ func handleCollection(client *api.Client) http.HandlerFunc {
 		q := r.URL.Query()
 		year, _ := strconv.Atoi(q.Get("year")) 
 		data := collectionData{
+			Title:    title,
+			Action:   action,
+			ItemPath: itemPath,
 			Filters: catalog.Filters{Genre: q.Get("genre"), Type: q.Get("type"), Year: year},
 		}
 		data.Genres, data.Types, data.Years = catalog.Options(animes)
@@ -84,44 +107,49 @@ func handleCollection(client *api.Client) http.HandlerFunc {
 		if data.Page.Number < data.Page.Total {
 			data.NextURL = pageURL(q, data.Page.Number+1)
 		}
-		render(w, collectionPage, http.StatusOK, data)
+		render(w, tmpl, http.StatusOK, data)
 	}
 }
 
-func handleAnime(client *api.Client) http.HandlerFunc {
+// handleDetail affiche un anime ou un manga, selon la fonction fetch reçue.
+func handleDetail(fetch func(context.Context, int) (models.Anime, error), tmpl *template.Template) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, errorPage, http.StatusNotFound, "Anime introuvable.")
+			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
 			return
 		}
 
-		anime, err := client.Anime(r.Context(), id)
+		item, err := fetch(r.Context(), id)
 		if errors.Is(err, api.ErrNotFound) {
-			render(w, errorPage, http.StatusNotFound, "Anime introuvable.")
+			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
 			return
 		}
 		if err != nil {
-			log.Printf("anime %d : %v", id, err)
+			log.Printf("détail %s : %v", r.URL.Path, err)
 			render(w, errorPage, http.StatusBadGateway, "Le service est indisponible, réessayez plus tard.")
 			return
 		}
-		render(w, detailPage, http.StatusOK, anime)
+		render(w, tmpl, http.StatusOK, item)
 	}
 }
 
 type searchData struct {
+	Action   string
+	ItemPath string
 	Query   string
 	Results []models.Anime
 }
 
-func handleSearch(client *api.Client) http.HandlerFunc {
+func handleSearch(client *api.Client, fetch listFunc, tmpl *template.Template, action, itemPath string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		query := strings.TrimSpace(r.URL.Query().Get("q"))
-		data := searchData{Query: query}
-
+		if showEasterEgg(w, r, client, query) {
+			return
+		}
+		data := searchData{Query: query, Action: action, ItemPath: itemPath}
 		if query != "" {
-			animes, err := client.TopAnime(r.Context())
+			animes, err := fetch(r.Context())
 			if err != nil {
 				log.Printf("recherche : %v", err)
 				render(w, errorPage, http.StatusBadGateway, "Le service est indisponible, réessayez plus tard.")
@@ -129,6 +157,6 @@ func handleSearch(client *api.Client) http.HandlerFunc {
 			}
 			data.Results = catalog.Search(animes, query)
 		}
-		render(w, searchPage, http.StatusOK, data)
+		render(w, tmpl, http.StatusOK, data)
 	}
 }
