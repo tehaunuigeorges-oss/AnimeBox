@@ -1,0 +1,16 @@
+{{define "content"}}
+<h1>Recherche</h1>
+<form action="/recherche" method="get">
+  <input type="search" name="q" value="{{.Query}}" aria-label="Titre ou studio">
+  <button>Chercher</button>
+</form>
+{{if .Query}}
+<ul>
+  {{range .Results}}
+  <li><a href="/anime/{{.ID}}">{{.Title}}</a></li>
+  {{else}}
+  <li>Aucun résultat.</li>
+  {{end}}
+</ul>
+{{end}}
+{{end}}

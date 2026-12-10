@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<img src="{{.Images.JPG.LargeImageURL}}" alt="Affiche de {{.Title}}" width="250">
+<p>{{.Type}} - {{.Year}} - {{.Episodes}} épisodes - note {{.Score}}</p>
+<ul>
+  {{range .Genres}}<li>{{.Name}}</li>{{end}}
+</ul>
+<p>{{.Synopsis}}</p>
+{{end}}

@@ -11,6 +11,8 @@ func routes(client *api.Client) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome)
 	mux.HandleFunc("GET /collection", handleCollection(client))
+	mux.HandleFunc("GET /anime/{id}", handleAnime(client))
+	mux.HandleFunc("GET /recherche", handleSearch(client))
 	return logRequests(mux)
 }
 
