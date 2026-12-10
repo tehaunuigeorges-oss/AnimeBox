@@ -1,20 +1,20 @@
 package server
 
 import (
+	"backend/internal/api"
+	"backend/internal/catalog"
+	"backend/internal/models"
 	"bytes"
 	"context"
 	"embed"
+	"errors"
 	"html/template"
 	"log"
+	"maps"
 	"net/http"
-	"errors"
+	"net/url"
 	"strconv"
 	"strings"
-	"backend/internal/catalog"
-	"backend/internal/models"
-	"backend/internal/api"
-	"maps"
-	"net/url"
 )
 
 //go:embed templates/*.html
@@ -63,14 +63,14 @@ type collectionData struct {
 	Title    string
 	Action   string // adresse du formulaire
 	ItemPath string // début de l'adresse d'une fiche
-	Filters catalog.Filters
-	Genres  []string
-	Types   []string
-	Years   []int
-	Page    catalog.Page
-	Sizes   []int
-	PrevURL string
-	NextURL string 
+	Filters  catalog.Filters
+	Genres   []string
+	Types    []string
+	Years    []int
+	Page     catalog.Page
+	Sizes    []int
+	PrevURL  string
+	NextURL  string
 }
 
 func pageURL(q url.Values, page int) string {
@@ -89,15 +89,15 @@ func handleCollection(fetch listFunc, tmpl *template.Template, title, action, it
 		}
 
 		q := r.URL.Query()
-		year, _ := strconv.Atoi(q.Get("year")) 
+		year, _ := strconv.Atoi(q.Get("year"))
 		data := collectionData{
 			Title:    title,
 			Action:   action,
 			ItemPath: itemPath,
-			Filters: catalog.Filters{Genre: q.Get("genre"), Type: q.Get("type"), Year: year},
+			Filters:  catalog.Filters{Genre: q.Get("genre"), Type: q.Get("type"), Year: year},
 		}
 		data.Genres, data.Types, data.Years = catalog.Options(animes)
-			number, _ := strconv.Atoi(q.Get("page"))
+		number, _ := strconv.Atoi(q.Get("page"))
 		size, _ := strconv.Atoi(q.Get("per_page"))
 		data.Page = catalog.Paginate(catalog.Filter(animes, data.Filters), number, size)
 		data.Sizes = catalog.Sizes
@@ -116,13 +116,13 @@ func handleDetail(fetch func(context.Context, int) (models.Anime, error), tmpl *
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
+			render(w, notFoundPage, http.StatusNotFound, nil)
 			return
 		}
 
 		item, err := fetch(r.Context(), id)
 		if errors.Is(err, api.ErrNotFound) {
-			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
+			render(w, notFoundPage, http.StatusNotFound, nil)
 			return
 		}
 		if err != nil {
@@ -137,8 +137,8 @@ func handleDetail(fetch func(context.Context, int) (models.Anime, error), tmpl *
 type searchData struct {
 	Action   string
 	ItemPath string
-	Query   string
-	Results []models.Anime
+	Query    string
+	Results  []models.Anime
 }
 
 func handleSearch(client *api.Client, fetch listFunc, tmpl *template.Template, action, itemPath string) http.HandlerFunc {

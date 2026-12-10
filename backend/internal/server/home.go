@@ -9,7 +9,6 @@ import (
 
 var homePage = parse("home.html")
 
-
 func handleHome(client *api.Client) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		animes, err := client.SeasonNow(r.Context())

@@ -1,9 +1,9 @@
-package main 
+package main
 
 import (
-	"log"
 	"backend/internal/config"
 	"backend/internal/server"
+	"log"
 )
 
 func main() {

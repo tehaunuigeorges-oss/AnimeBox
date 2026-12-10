@@ -12,7 +12,7 @@ type Page struct {
 	Items  []models.Anime
 	Number int
 	Size   int
-	Total  int 
+	Total  int
 }
 
 func Paginate(animes []models.Anime, number, size int) Page {

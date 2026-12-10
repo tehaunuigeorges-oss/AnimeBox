@@ -5,24 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AnimeBox</title>
   <style>
-    .switch { display: inline-block; width: 7rem; padding: 4px; border-radius: 2rem; background: #2b2d6e; color: #fff; text-decoration: none; }
-    .switch span { display: inline-block; width: 4rem; padding: 4px 0; border-radius: 2rem; background: #e63963; text-align: center; }
+    :root { --bg: #14152b; --panel: #1f2142; --text: #f2f2f7; --muted: #a9abc9; --accent: #e63963; --accent2: #6c6ff5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    a:hover, a:focus-visible { color: #fff; }
+    :focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 2rem; background: var(--panel); border-bottom: 3px solid var(--accent); }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    header nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+    header nav a:hover { color: var(--accent); }
+    .searchbar { display: flex; gap: .5rem; margin-left: auto; }
+
+    .switch { display: inline-block; width: 7rem; padding: 4px; border-radius: 2rem; background: var(--accent2); color: #fff; text-decoration: none; }
+    .switch span { display: inline-block; width: 4rem; padding: 4px 0; border-radius: 2rem; background: var(--accent); text-align: center; }
     .switch.manga { background: #222; }
     .switch.manga span { margin-left: 3rem; background: #777; }
+
+    main { flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    footer { padding: 1.5rem 2rem; background: var(--panel); color: var(--muted); text-align: center; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: .5rem; }
+    footer a { color: var(--muted); }
+
+    input, select, button { font: inherit; padding: .45rem .7rem; border-radius: .4rem; border: 1px solid #3a3d70; background: var(--bg); color: var(--text); }
+    button { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { filter: brightness(1.1); }
+    .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+    .filters label { display: flex; flex-direction: column; gap: .25rem; color: var(--muted); font-size: .9rem; }
+
+    .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--panel); border-radius: .6rem; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+    .card a { padding: .6rem; color: var(--text); text-decoration: none; font-weight: 600; }
+    .card a:hover { color: var(--accent); }
+    .card form { padding: 0 .6rem .6rem; }
+    .card p { padding: 0 .6rem; color: var(--muted); font-size: .9rem; }
+    .empty { color: var(--muted); }
+
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .detail { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+    .detail img { width: 100%; border-radius: .6rem; }
+    .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tags li { background: var(--accent2); padding: .15rem .7rem; border-radius: 1rem; font-size: .85rem; }
+    .meta { color: var(--muted); }
+    @media (max-width: 640px) { .detail { grid-template-columns: 1fr; } .searchbar { margin-left: 0; width: 100%; } }
   </style>
 </head>
 <body>
   <header>
+    <a class="logo" href="/">Anime<span>Box</span></a>
     {{block "switch" .}}<a class="switch" href="/manga" aria-label="Passer côté manga"><span>Anime</span></a>{{end}}
-    {{block "nav" .}}<nav>
+    {{block "nav" .}}<nav aria-label="Navigation principale">
       <a href="/">Accueil</a>
       <a href="/collection">Collection</a>
       <a href="/recherche">Recherche</a>
       <a href="/favoris">Favoris</a>
       <a href="/a-propos">À propos</a>
     </nav>{{end}}
+    {{block "searchbar" .}}<form class="searchbar" action="/recherche" method="get" role="search">
+      <input type="search" name="q" placeholder="Titre, studio…" aria-label="Rechercher un anime">
+      <button>Chercher</button>
+    </form>{{end}}
   </header>
   <main>{{template "content" .}}</main>
-  <footer><p>AnimeBox</p></footer>
+  <footer>
+    <nav aria-label="Liens du pied de page">
+      <a href="/">Accueil</a>
+      <a href="/collection">Animes</a>
+      <a href="/manga">Mangas</a>
+      <a href="/favoris">Favoris</a>
+      <a href="/a-propos">À propos</a>
+    </nav>
+    <p>AnimeBox · données fournies par l'API Jikan (MyAnimeList)</p>
+  </footer>
 </body>
 </html>{{end}}

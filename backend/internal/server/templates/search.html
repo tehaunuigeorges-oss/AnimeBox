@@ -1,15 +1,19 @@
 {{define "content"}}
 <h1>Recherche</h1>
-<form action="{{.Action}}" method="get">
+<form class="filters" action="{{.Action}}" method="get" role="search">
   <input type="search" name="q" value="{{.Query}}" aria-label="Titre, studio ou auteur">
   <button>Chercher</button>
 </form>
 {{if .Query}}
-<ul>
+<p class="meta">Résultats pour « {{.Query}} »</p>
+<ul class="grid">
   {{range .Results}}
-  <li><a href="{{$.ItemPath}}/{{.ID}}">{{.Title}}</a></li>
+  <li class="card">
+    <img src="{{.Images.JPG.ImageURL}}" alt="" loading="lazy">
+    <a href="{{$.ItemPath}}/{{.ID}}">{{.Title}}</a>
+  </li>
   {{else}}
-  <li>Aucun résultat.</li>
+  <li class="empty">Aucun résultat.</li>
   {{end}}
 </ul>
 {{end}}

@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 )
+
 type Config struct {
 	Port   string
 	APIURL string

@@ -32,7 +32,6 @@ type pick struct {
 	Word  string
 }
 
-
 func showEasterEgg(w http.ResponseWriter, r *http.Request, client *api.Client, query string) bool {
 	switch strings.ToLower(query) {
 	case firstFlag:
@@ -44,7 +43,6 @@ func showEasterEgg(w http.ResponseWriter, r *http.Request, client *api.Client, q
 	}
 	return true
 }
-
 
 func loadPicks(r *http.Request, client *api.Client) []pick {
 	var picks []pick

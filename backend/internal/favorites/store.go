@@ -14,7 +14,7 @@ import (
 
 type Store struct {
 	path string
-	mu   sync.Mutex 
+	mu   sync.Mutex
 }
 
 func New(path string) *Store {
@@ -56,7 +56,7 @@ func (s *Store) Remove(kind string, id int) error {
 func (s *Store) read() ([]models.Anime, error) {
 	data, err := os.ReadFile(s.path)
 	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil 
+		return nil, nil
 	}
 	if err != nil {
 		return nil, err

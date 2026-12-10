@@ -1,11 +1,12 @@
 package server
 
 import (
-	"log"
-	"net/http"
 	"backend/internal/api"
 	"backend/internal/favorites"
+	"log"
+	"net/http"
 )
+
 func routes(client *api.Client, store *favorites.Store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome(client))
@@ -39,6 +40,5 @@ func logRequests(next http.Handler) http.Handler {
 }
 
 func handleNotFound(w http.ResponseWriter, r *http.Request) {
-	render(w, errorPage, http.StatusNotFound, "Cette page n'existe pas.")
 	render(w, notFoundPage, http.StatusNotFound, nil)
 }

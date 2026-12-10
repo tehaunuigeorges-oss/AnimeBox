@@ -29,12 +29,12 @@ func handleAddFavorite(fetch func(context.Context, int) (models.Anime, error), s
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
+			render(w, notFoundPage, http.StatusNotFound, nil)
 			return
 		}
 		anime, err := fetch(r.Context(), id)
 		if errors.Is(err, api.ErrNotFound) {
-			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
+			render(w, notFoundPage, http.StatusNotFound, nil)
 			return
 		}
 		if err != nil {
@@ -54,7 +54,7 @@ func handleRemoveFavorite(store *favorites.Store, kind string) http.HandlerFunc 
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, errorPage, http.StatusNotFound, "Page introuvable.")
+			render(w, notFoundPage, http.StatusNotFound, nil)
 			return
 		}
 		if err := store.Remove(kind, id); err != nil {

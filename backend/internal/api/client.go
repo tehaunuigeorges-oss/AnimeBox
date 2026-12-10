@@ -1,27 +1,42 @@
 package api
 
 import (
+	"backend/internal/models"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
+	"sync"
 	"time"
-	"backend/internal/models"
 )
 
 var ErrNotFound = errors.New("ressource introuvable")
 
+// cacheTTL : durée pendant laquelle une liste reste en mémoire, pour ne pas
+// dépasser la limite de requêtes de l'API à chaque changement de page ou de filtre.
+const cacheTTL = 10 * time.Minute
+
+type cached struct {
+	items   []models.Anime
+	expires time.Time
+}
+
 type Client struct {
 	baseURL string
 	http    *http.Client
+
+	mu    sync.Mutex
+	cache map[string]cached
 }
 
 func New(baseURL string) *Client {
 	return &Client{
 		baseURL: strings.TrimRight(baseURL, "/"),
 		http:    &http.Client{Timeout: 10 * time.Second},
+		cache:   map[string]cached{},
 	}
 }
 
@@ -64,7 +79,26 @@ func (c *Client) get(ctx context.Context, path string, v any) error {
 	return nil
 }
 
+// list renvoie la liste en cache si elle est encore valide, sinon la télécharge.
 func (c *Client) list(ctx context.Context, path string, maxPages int) ([]models.Anime, error) {
+	c.mu.Lock()
+	entry, ok := c.cache[path]
+	c.mu.Unlock()
+	if ok && time.Now().Before(entry.expires) {
+		return entry.items, nil
+	}
+
+	items, err := c.fetchList(ctx, path, maxPages)
+	if err != nil {
+		return nil, err
+	}
+	c.mu.Lock()
+	c.cache[path] = cached{items: items, expires: time.Now().Add(cacheTTL)}
+	c.mu.Unlock()
+	return items, nil
+}
+
+func (c *Client) fetchList(ctx context.Context, path string, maxPages int) ([]models.Anime, error) {
 	var all []models.Anime
 	seen := map[int]bool{}
 	for page := 1; page <= maxPages; page++ {
@@ -111,7 +145,9 @@ func asManga(m *models.Anime) {
 }
 
 func (c *Client) TopManga(ctx context.Context) ([]models.Anime, error) {
-	mangas, err := c.list(ctx, "/top/manga", 4)
+	shared, err := c.list(ctx, "/top/manga", 4)
+	// Copie : la liste en cache est partagée entre les requêtes, on ne la modifie pas.
+	mangas := slices.Clone(shared)
 	for i := range mangas {
 		asManga(&mangas[i])
 	}

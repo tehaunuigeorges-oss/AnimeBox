@@ -1,18 +1,19 @@
 {{define "content"}}
 <style>
   .lost { text-align: center; padding: 3rem 1rem; }
-  .lost h1 { font-size: 7rem; margin: 0; color: #e63963; text-shadow: 4px 4px 0 #2b2d6e; animation: float 2.5s ease-in-out infinite; }
+  .lost h1 { font-size: 7rem; margin: 0; color: var(--accent); text-shadow: 4px 4px 0 var(--accent2); animation: float 2.5s ease-in-out infinite; }
   @keyframes float { 50% { transform: translateY(-20px) rotate(-3deg); } }
   @media (prefers-reduced-motion: reduce) { .lost h1 { animation: none; } }
-  .secret { color: transparent; }
-  .secret::selection { color: #fff; background: #2b2d6e; }
+  /* Le flag a la même couleur que le fond : il faut le sélectionner pour le lire. */
+  .secret { color: var(--bg); }
+  .secret::selection { color: #fff; background: var(--accent2); }
 </style>
 <section class="lost">
   <h1>404</h1>
   <h2>Tu as été isekai !</h2>
   <p>Cette page est partie dans un autre monde, et elle ne reviendra pas avant la saison 2.</p>
   <p><a href="/">Retourner dans ton monde</a> ou <a href="/collection">choisir un anime</a></p>
-  <p>Un secret se cache ici.</p>
+  <p>Un secret se cache dans cette page. Une fois trouvé, la barre de recherche saura quoi en faire.</p>
   <p class="secret">AnimeBox{undertaker}</p>
 </section>
 {{end}}

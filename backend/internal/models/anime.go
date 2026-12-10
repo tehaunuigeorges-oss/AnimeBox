@@ -28,9 +28,9 @@ type Anime struct {
 	Studios      []Named `json:"studios"`
 
 	// Champs remplis seulement pour les mangas.
-	Chapters int     `json:"chapters"`
-	Volumes  int     `json:"volumes"`
-	Authors  []Named `json:"authors"`
+	Chapters  int     `json:"chapters"`
+	Volumes   int     `json:"volumes"`
+	Authors   []Named `json:"authors"`
 	Published struct {
 		Prop struct {
 			From struct {
