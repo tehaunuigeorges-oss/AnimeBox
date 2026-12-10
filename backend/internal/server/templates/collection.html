@@ -1,0 +1,44 @@
+{{define "content"}}
+<h1>{{.Title}}</h1>
+<form class="filters" action="{{.Action}}" method="get">
+  <label>Genre
+    <select name="genre">
+      <option value="">Tous</option>
+      {{range .Genres}}<option {{if eq . $.Filters.Genre}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <label>Type
+    <select name="type">
+      <option value="">Tous</option>
+      {{range .Types}}<option {{if eq . $.Filters.Type}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <label>Année
+    <select name="year">
+      <option value="">Toutes</option>
+      {{range .Years}}<option {{if eq . $.Filters.Year}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <label>Par page
+    <select name="per_page">
+      {{range .Sizes}}<option {{if eq . $.Page.Size}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </label>
+  <button>Filtrer</button>
+</form>
+<ul class="grid">
+  {{range .Page.Items}}
+  <li class="card">
+    <img src="{{.Images.JPG.ImageURL}}" alt="" loading="lazy">
+    <a href="{{$.ItemPath}}/{{.ID}}">{{.Title}}</a>
+  </li>
+  {{else}}
+  <li class="empty">Aucun résultat ne correspond.</li>
+  {{end}}
+</ul>
+<nav class="pagination" aria-label="Pagination">
+  {{if .PrevURL}}<a href="{{.PrevURL}}">← Précédent</a>{{end}}
+  <span>Page {{.Page.Number}} sur {{.Page.Total}}</span>
+  {{if .NextURL}}<a href="{{.NextURL}}">Suivant →</a>{{end}}
+</nav>
+{{end}}

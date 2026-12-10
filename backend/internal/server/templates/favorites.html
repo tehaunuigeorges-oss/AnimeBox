@@ -1,0 +1,16 @@
+{{define "content"}}
+<h1>Favoris</h1>
+<ul class="grid">
+  {{range .}}
+  <li class="card">
+    <img src="{{.Images.JPG.ImageURL}}" alt="" loading="lazy">
+    <a href="/{{or .Kind "anime"}}/{{.ID}}">{{.Title}}</a>
+    <p>{{or .Kind "anime"}}</p>
+    {{if .Kind}}<form action="/manga/favoris/{{.ID}}/supprimer" method="post"><button>Retirer</button></form>
+    {{else}}<form action="/favoris/{{.ID}}/supprimer" method="post"><button>Retirer</button></form>{{end}}
+  </li>
+  {{else}}
+  <li class="empty">Aucun favori pour l'instant. Ajoute-en depuis la page d'un anime ou d'un manga.</li>
+  {{end}}
+</ul>
+{{end}}

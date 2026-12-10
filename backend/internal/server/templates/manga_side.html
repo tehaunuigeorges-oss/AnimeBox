@@ -1,0 +1,14 @@
+{{define "switch"}}<a class="switch manga" href="/" aria-label="Passer côté anime"><span>Manga</span></a>{{end}}
+
+{{define "nav"}}<nav aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/manga">Top manga</a>
+      <a href="/manga/recherche">Recherche</a>
+      <a href="/favoris">Favoris</a>
+      <a href="/a-propos">À propos</a>
+    </nav>{{end}}
+
+{{define "searchbar"}}<form class="searchbar" action="/manga/recherche" method="get" role="search">
+      <input type="search" name="q" placeholder="Titre, auteur…" aria-label="Rechercher un manga">
+      <button>Chercher</button>
+    </form>{{end}}

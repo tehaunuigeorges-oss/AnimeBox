@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>AnimeBox</h1>
+<p>Découvre, cherche et garde tes animes et mangas préférés.</p>
+<h2>Cette saison</h2>
+<ul class="grid">
+  {{range .}}
+  <li class="card">
+    <img src="{{.Images.JPG.ImageURL}}" alt="" loading="lazy">
+    <a href="/anime/{{.ID}}">{{.Title}}</a>
+  </li>
+  {{else}}
+  <li class="empty">La sélection de la saison est indisponible pour le moment.</li>
+  {{end}}
+</ul>
+{{end}}

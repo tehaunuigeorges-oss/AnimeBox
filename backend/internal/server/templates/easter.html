@@ -1,0 +1,21 @@
+{{define "content"}}
+<style>
+  .riddle { max-width: 640px; margin: 0 auto; text-align: center; padding: 3rem 1rem; }
+  .riddle blockquote { margin: 2rem 0; padding: 1.5rem; background: var(--panel); border-left: 4px solid var(--accent); border-radius: .6rem; font-style: italic; text-align: left; }
+</style>
+<section class="riddle">
+  <h1>Escadron Spearhead au rapport</h1>
+  <p>Aucun des 86 n'est oublié. Premier secret trouvé !</p>
+  <h2>Énigme du second flag</h2>
+  <blockquote>
+    <p>Je suis la cinquième vitesse d'un fruit qui mentait sur son nom.</p>
+    <p>Mon rire change la matière en caoutchouc, et les tambours de la libération battent quand je me réveille.</p>
+    <p>Mon porteur rêve d'être roi des pirates.</p>
+  </blockquote>
+  <p>Le flag a la même forme que le premier : <code>animebox{…}</code>, en un seul mot, sans espace.</p>
+  <form class="searchbar" style="justify-content:center; margin:0" action="/recherche" method="get" role="search">
+    <input type="search" name="q" placeholder="animebox{…}" aria-label="Second flag">
+    <button>Valider</button>
+  </form>
+</section>
+{{end}}

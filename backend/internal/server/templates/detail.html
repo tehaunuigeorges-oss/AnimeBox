@@ -1,0 +1,15 @@
+{{define "content"}}
+<article class="detail">
+  <img src="{{.Images.JPG.LargeImageURL}}" alt="Affiche de {{.Title}}">
+  <div>
+    <h1>{{.Title}}</h1>
+    {{if .TitleEnglish}}<p class="meta">{{.TitleEnglish}}</p>{{end}}
+    <p class="meta">{{.Type}} · {{.Year}} · {{.Episodes}} épisodes · note {{.Score}}</p>
+    {{if .Studios}}<p>Studio : {{range .Studios}}{{.Name}} {{end}}</p>{{end}}
+    <ul class="tags">{{range .Genres}}<li>{{.Name}}</li>{{end}}</ul>
+    <form action="/favoris/{{.ID}}" method="post"><button>Ajouter aux favoris</button></form>
+    <p>{{.Synopsis}}</p>
+    <p><a href="/collection">← Retour à la collection</a></p>
+  </div>
+</article>
+{{end}}

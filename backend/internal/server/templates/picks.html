@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>Nos coups de cœur</h1>
+<p>Tu as trouvé les deux secrets d'AnimeBox. Voici ce qu'on te conseille.</p>
+<ul class="grid">
+  {{range .}}
+  <li class="card">
+    <img src="{{.Anime.Images.JPG.ImageURL}}" alt="" loading="lazy">
+    <a href="/anime/{{.Anime.ID}}">{{.Anime.Title}}</a>
+    <p>{{.Word}}</p>
+  </li>
+  {{else}}
+  <li class="empty">Les affiches sont indisponibles pour le moment.</li>
+  {{end}}
+</ul>
+{{end}}
