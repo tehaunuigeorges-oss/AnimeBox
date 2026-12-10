@@ -1,0 +1,21 @@
+
+:root {
+  --fond1: #272727;
+  --fond2: #000000;
+}  
+
+
+.poster-grid {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+}
+
+.background {
+  background: radial-gradient(var(--fond1), var(--fond2));
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: --fond1 2.4s ease;
+}

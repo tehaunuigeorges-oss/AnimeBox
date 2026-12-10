@@ -1,10 +1,13 @@
 import {Link} from "react-router-dom"
+import "./PosterCard.css"
 
-function PosterCard() {
+
+function PosterCard({ anime }) {
     return(
-        <div className="poster">
-            <img src={anime.poster} alt="Fiche de l'animé"/>
-        </div>
+    
+          <Link to="${anime.id}"> <img className="img" src={anime.poster} alt="${anime.title}"/></Link>
+       
 
     ) 
 }
+export default PosterCard;
