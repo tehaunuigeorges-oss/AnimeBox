@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 )
-
 type Config struct {
-	Port         string
+	Port   string
+	APIURL string
 }
 
 func Load() (Config, error) {
@@ -23,5 +23,9 @@ func Load() (Config, error) {
 	if n < 1 || n > 65535 {
 		return Config{}, fmt.Errorf("PORT invalide : %d n'est pas compris entre 1 et 65535", n)
 	}
-	return Config{Port: port}, nil
+	apiURL := strings.TrimSpace(os.Getenv("API_URL"))
+	if apiURL == "" {
+		apiURL = "https://vmi2872566.tailfb9355.ts.net/v4"
+	}
+	return Config{Port: port, APIURL: apiURL}, nil
 }

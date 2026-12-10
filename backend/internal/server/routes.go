@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"backend/internal/api"
 )
 
-func routes() http.Handler {
+func routes(client *api.Client) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome)
+	mux.HandleFunc("GET /collection", handleCollection(client))
 	return logRequests(mux)
 }
 

@@ -1,0 +1,13 @@
+{{define "content"}}
+<h1>Collection</h1>
+<ul>
+  {{range .}}
+  <li>
+    <img src="{{.Images.JPG.ImageURL}}" alt="" width="100">
+    <a href="/anime/{{.ID}}">{{.Title}}</a>
+  </li>
+  {{else}}
+  <li>Aucun anime à afficher.</li>
+  {{end}}
+</ul>
+{{end}}
