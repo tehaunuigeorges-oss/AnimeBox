@@ -2,42 +2,81 @@ package models
 
 type Image struct {
 	ImageURL      string `json:"image_url"`
+	SmallImageURL string `json:"small_image_url"`
 	LargeImageURL string `json:"large_image_url"`
 }
 
 type Images struct {
-	JPG Image `json:"jpg"`
+	JPG  Image `json:"jpg"`
+	WebP Image `json:"webp"`
 }
+
 type Named struct {
 	ID   int    `json:"mal_id"`
 	Name string `json:"name"`
 }
 
+type Trailer struct {
+	YoutubeID string `json:"youtube_id"`
+	URL       string `json:"url"`
+	EmbedURL  string `json:"embed_url"`
+}
+
+type Title struct {
+	Type  string `json:"type"`
+	Title string `json:"title"`
+}
+
+type Aired struct {
+	From   string `json:"from"`
+	To     string `json:"to"`
+	String string `json:"string"`
+}
+
 type Anime struct {
-	ID           int     `json:"mal_id"`
-	Title        string  `json:"title"`
-	TitleEnglish string  `json:"title_english"`
-	Images       Images  `json:"images"`
-	Type         string  `json:"type"`
-	Episodes     int     `json:"episodes"`
-	Status       string  `json:"status"`
-	Score        float64 `json:"score"`
-	Year         int     `json:"year"`
-	Synopsis     string  `json:"synopsis"`
-	Genres       []Named `json:"genres"`
-	Studios      []Named `json:"studios"`
+	ID            int      `json:"mal_id"`
+	URL           string   `json:"url"`
+	Images        Images   `json:"images"`
+	Trailer       Trailer  `json:"trailer"`
+	Approved      bool     `json:"approved"`
+	Titles        []Title  `json:"titles"`
+	Title         string   `json:"title"`
+	TitleEnglish  string   `json:"title_english"`
+	TitleJapanese string   `json:"title_japanese"`
+	TitleSynonyms []string `json:"title_synonyms"`
+	Type          string   `json:"type"`
+	Source        string   `json:"source"`
+	Episodes      int      `json:"episodes"`
+	Status        string   `json:"status"`
+	Airing        bool     `json:"airing"`
+	Aired         Aired    `json:"aired"`
+	Duration      string   `json:"duration"`
+	Rating        string   `json:"rating"`
+	Synopsis      string   `json:"synopsis"`
+	Background    string   `json:"background"`
+	Year          int      `json:"year"`
+
+	Producers      []Named `json:"producers"`
+	Licensors      []Named `json:"licensors"`
+	Studios        []Named `json:"studios"`
+	Genres         []Named `json:"genres"`
+	ExplicitGenres []Named `json:"explicit_genres"`
+	Themes         []Named `json:"themes"`
+	Demographics   []Named `json:"demographics"`
 
 	// Champs remplis seulement pour les mangas.
 	Chapters  int     `json:"chapters"`
 	Volumes   int     `json:"volumes"`
 	Authors   []Named `json:"authors"`
 	Published struct {
-		Prop struct {
+		String string `json:"string"`
+		Prop   struct {
 			From struct {
 				Year int `json:"year"`
 			} `json:"from"`
 		} `json:"prop"`
 	} `json:"published"`
+	Serializations []Named `json:"serializations"`
 
 	// Kind vaut "manga" pour un manga et reste vide pour un anime.
 	Kind string `json:"kind,omitempty"`

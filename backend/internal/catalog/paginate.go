@@ -9,10 +9,10 @@ import (
 var Sizes = []int{10, 20, 30}
 
 type Page struct {
-	Items  []models.Anime
-	Number int
-	Size   int
-	Total  int
+	Items  []models.Anime `json:"items"`
+	Number int            `json:"number"`
+	Size   int            `json:"size"`
+	Total  int            `json:"total"`
 }
 
 func Paginate(animes []models.Anime, number, size int) Page {

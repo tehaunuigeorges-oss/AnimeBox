@@ -11,16 +11,14 @@ func routes(client *api.Client, store *favorites.Store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome(client))
 	// Côté anime
-	mux.HandleFunc("GET /collection", handleCollection(client.TopAnime, collectionPage, "Collection", "/collection", "/anime"))
-	mux.HandleFunc("GET /anime/{id}", handleDetail(client.Anime, detailPage))
-	mux.HandleFunc("GET /recherche", handleSearch(client, client.TopAnime, searchPage, "/recherche", "/anime"))
+	mux.HandleFunc("GET /collection", handleCollection(client.TopAnime, "Collection"))
+	mux.HandleFunc("GET /anime/{id}", handleDetail(client.Anime))
+	mux.HandleFunc("GET /recherche", handleSearch(client, client.TopAnime))
 
 	// Côté manga
-	mux.HandleFunc("GET /manga", handleCollection(client.TopManga, mangaList, "Top manga", "/manga", "/manga"))
-	mux.HandleFunc("GET /manga/{id}", handleDetail(client.Manga, mangaDetail))
-	mux.HandleFunc("GET /manga/recherche", handleSearch(client, client.TopManga, mangaSearch, "/manga/recherche", "/manga"))
-
-	mux.HandleFunc("GET /a-propos", handleAbout)
+	mux.HandleFunc("GET /manga", handleCollection(client.TopManga, "Top manga"))
+	mux.HandleFunc("GET /manga/{id}", handleDetail(client.Manga))
+	mux.HandleFunc("GET /manga/recherche", handleSearch(client, client.TopManga))
 
 	// Favoris
 	mux.HandleFunc("GET /favoris", handleFavorites(store))
@@ -28,8 +26,12 @@ func routes(client *api.Client, store *favorites.Store) http.Handler {
 	mux.HandleFunc("POST /favoris/{id}/supprimer", handleRemoveFavorite(store, ""))
 	mux.HandleFunc("POST /manga/favoris/{id}", handleAddFavorite(client.Manga, store))
 	mux.HandleFunc("POST /manga/favoris/{id}/supprimer", handleRemoveFavorite(store, "manga"))
-	mux.HandleFunc("GET /", handleNotFound)
-	return logRequests(http.NewCrossOriginProtection().Handler(mux))
+	mux.HandleFunc("/", handleNotFound)
+	protection := http.NewCrossOriginProtection()
+	if err := protection.AddTrustedOrigin(frontOrigin); err != nil {
+		log.Fatal(err)
+	}
+	return logRequests(cors(protection.Handler(mux)))
 }
 
 func logRequests(next http.Handler) http.Handler {
@@ -40,5 +42,5 @@ func logRequests(next http.Handler) http.Handler {
 }
 
 func handleNotFound(w http.ResponseWriter, r *http.Request) {
-	render(w, notFoundPage, http.StatusNotFound, nil)
+	writeError(w, http.StatusNotFound, "ressource introuvable")
 }

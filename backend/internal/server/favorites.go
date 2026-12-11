@@ -12,8 +12,6 @@ import (
 	"backend/internal/models"
 )
 
-var favoritesPage = parse("favorites.html")
-
 func handleFavorites(store *favorites.Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		list, err := store.List()
@@ -21,7 +19,7 @@ func handleFavorites(store *favorites.Store) http.HandlerFunc {
 			favoritesError(w, err)
 			return
 		}
-		render(w, favoritesPage, http.StatusOK, list)
+		writeJSON(w, http.StatusOK, orEmpty(list))
 	}
 }
 
@@ -29,24 +27,24 @@ func handleAddFavorite(fetch func(context.Context, int) (models.Anime, error), s
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, notFoundPage, http.StatusNotFound, nil)
+			writeError(w, http.StatusNotFound, "introuvable")
 			return
 		}
 		anime, err := fetch(r.Context(), id)
 		if errors.Is(err, api.ErrNotFound) {
-			render(w, notFoundPage, http.StatusNotFound, nil)
+			writeError(w, http.StatusNotFound, "introuvable")
 			return
 		}
 		if err != nil {
 			log.Printf("favori %d : %v", id, err)
-			render(w, errorPage, http.StatusBadGateway, "Le service est indisponible, réessayez plus tard.")
+			writeError(w, http.StatusBadGateway, unavailable)
 			return
 		}
 		if err := store.Add(anime); err != nil {
 			favoritesError(w, err)
 			return
 		}
-		http.Redirect(w, r, "/favoris", http.StatusSeeOther)
+		writeJSON(w, http.StatusCreated, anime)
 	}
 }
 
@@ -54,18 +52,18 @@ func handleRemoveFavorite(store *favorites.Store, kind string) http.HandlerFunc 
 	return func(w http.ResponseWriter, r *http.Request) {
 		id, err := strconv.Atoi(r.PathValue("id"))
 		if err != nil || id < 1 {
-			render(w, notFoundPage, http.StatusNotFound, nil)
+			writeError(w, http.StatusNotFound, "introuvable")
 			return
 		}
 		if err := store.Remove(kind, id); err != nil {
 			favoritesError(w, err)
 			return
 		}
-		http.Redirect(w, r, "/favoris", http.StatusSeeOther)
+		w.WriteHeader(http.StatusNoContent)
 	}
 }
 
 func favoritesError(w http.ResponseWriter, err error) {
 	log.Printf("favoris : %v", err)
-	render(w, errorPage, http.StatusInternalServerError, "Impossible d'accéder aux favoris.")
+	writeError(w, http.StatusInternalServerError, "Impossible d'accéder aux favoris.")
 }

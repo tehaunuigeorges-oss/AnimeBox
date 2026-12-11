@@ -7,14 +7,14 @@ import (
 	"backend/internal/api"
 )
 
-var homePage = parse("home.html")
-
 func handleHome(client *api.Client) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		animes, err := client.SeasonNow(r.Context())
 		if err != nil {
 			log.Printf("accueil : %v", err)
+			writeError(w, http.StatusBadGateway, unavailable)
+			return
 		}
-		render(w, homePage, http.StatusOK, animes[:min(len(animes), 12)])
+		writeJSON(w, http.StatusOK, orEmpty(animes[:min(len(animes), 12)]))
 	}
 }

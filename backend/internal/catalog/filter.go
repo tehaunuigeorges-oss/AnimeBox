@@ -8,9 +8,9 @@ import (
 )
 
 type Filters struct {
-	Genre string
-	Type  string
-	Year  int
+	Genre string `json:"genre"`
+	Type  string `json:"type"`
+	Year  int    `json:"year"`
 }
 
 func Filter(animes []models.Anime, f Filters) []models.Anime {

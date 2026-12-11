@@ -22,22 +22,22 @@ var favoritePicks = []struct {
 	{21, "La plus longue des aventures, et on ne s'en lasse pas."},
 }
 
-var (
-	easterPage = parse("easter.html")
-	picksPage  = parse("picks.html")
-)
-
 type pick struct {
-	Anime models.Anime
-	Word  string
+	Anime models.Anime `json:"anime"`
+	Word  string       `json:"word"`
+}
+
+type easterData struct {
+	EasterEgg string `json:"easterEgg"`
+	Picks     []pick `json:"picks,omitempty"`
 }
 
 func showEasterEgg(w http.ResponseWriter, r *http.Request, client *api.Client, query string) bool {
 	switch strings.ToLower(query) {
 	case firstFlag:
-		render(w, easterPage, http.StatusOK, nil)
+		writeJSON(w, http.StatusOK, easterData{EasterEgg: "undertaker"})
 	case finalFlag:
-		render(w, picksPage, http.StatusOK, loadPicks(r, client))
+		writeJSON(w, http.StatusOK, easterData{EasterEgg: "gear5", Picks: loadPicks(r, client)})
 	default:
 		return false
 	}
