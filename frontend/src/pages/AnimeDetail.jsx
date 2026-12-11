@@ -19,7 +19,7 @@ function AnimeDetail() {
   }
   return (
     <div>
-      <img src={anime.poster} alt={anime.title}/>
+      <img src={anime.images.jpg.large_image_url} alt={anime.title}/>
       <h1> {anime.title} </h1>
       <h2>{anime.year}</h2>
       <h2>{anime.titleJapanese}</h2>
