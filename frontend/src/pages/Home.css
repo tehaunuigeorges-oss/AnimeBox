@@ -7,13 +7,31 @@
 
 .poster-grid {
     display: grid;
-    gap: 4px;
+    gap: 6px;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 
 }
 
 .background {
-  background: radial-gradient(var(--fond1), var(--fond2));
-  z-index: 0;
-  transition: --fond1 2.4s ease;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(140deg, var(--fond1), var(--fond2));
+}
+
+.switch-fleur {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.switch-fleur img {
+  transition: transform 0.3s;
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+.switch-fleur:hover img {
+  transform: rotate(45deg);
 }
