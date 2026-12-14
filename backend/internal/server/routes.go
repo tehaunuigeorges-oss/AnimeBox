@@ -13,12 +13,12 @@ func routes(client *api.Client, store *favorites.Store) http.Handler {
 	// Côté anime
 	mux.HandleFunc("GET /collection", handleCollection(client.TopAnime, "Collection"))
 	mux.HandleFunc("GET /anime/{id}", handleDetail(client.Anime))
-	mux.HandleFunc("GET /recherche", handleSearch(client, client.TopAnime))
+	mux.HandleFunc("GET /recherche", handleSearch(client, client.SearchAnime))
 
 	// Côté manga
 	mux.HandleFunc("GET /manga", handleCollection(client.TopManga, "Top manga"))
 	mux.HandleFunc("GET /manga/{id}", handleDetail(client.Manga))
-	mux.HandleFunc("GET /manga/recherche", handleSearch(client, client.TopManga))
+	mux.HandleFunc("GET /manga/recherche", handleSearch(client, client.SearchManga))
 
 	// Favoris
 	mux.HandleFunc("GET /favoris", handleFavorites(store))

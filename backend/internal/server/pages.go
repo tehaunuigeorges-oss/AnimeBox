@@ -15,6 +15,7 @@ import (
 const unavailable = "Le service est indisponible, réessayez plus tard."
 
 type listFunc func(context.Context) ([]models.Anime, error)
+type searchFunc func(context.Context, string) ([]models.Anime, error)
 
 type collectionData struct {
 	Title   string          `json:"title"`
@@ -82,7 +83,7 @@ type searchData struct {
 	Results []models.Anime `json:"results"`
 }
 
-func handleSearch(client *api.Client, fetch listFunc) http.HandlerFunc {
+func handleSearch(client *api.Client, search searchFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		query := strings.TrimSpace(r.URL.Query().Get("q"))
 		if showEasterEgg(w, r, client, query) {
@@ -90,13 +91,13 @@ func handleSearch(client *api.Client, fetch listFunc) http.HandlerFunc {
 		}
 		data := searchData{Query: query}
 		if query != "" {
-			animes, err := fetch(r.Context())
+			results, err := search(r.Context(), query)
 			if err != nil {
 				log.Printf("recherche : %v", err)
 				writeError(w, http.StatusBadGateway, unavailable)
 				return
 			}
-			data.Results = catalog.Search(animes, query)
+			data.Results = results
 		}
 		data.Results = orEmpty(data.Results)
 		writeJSON(w, http.StatusOK, data)

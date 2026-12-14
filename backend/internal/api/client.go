@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"net/url"
 )
 
 var ErrNotFound = errors.New("ressource introuvable")
@@ -35,7 +36,7 @@ type Client struct {
 func New(baseURL string) *Client {
 	return &Client{
 		baseURL: strings.TrimRight(baseURL, "/"),
-		http:    &http.Client{Timeout: 10 * time.Second},
+		http:    &http.Client{Timeout: 30 * time.Second},
 		cache:   map[string]cached{},
 	}
 }
@@ -158,5 +159,24 @@ func (c *Client) Manga(ctx context.Context, id int) (models.Anime, error) {
 	var res models.AnimeDetail
 	err := c.get(ctx, fmt.Sprintf("/manga/%d", id), &res)
 	asManga(&res.Data)
+	return res.Data, err
+}
+
+
+func (c *Client) SearchAnime(ctx context.Context, query string) ([]models.Anime, error) {
+	var res models.AnimeList
+	path := "/anime?sfw=true&limit=24&q=" + url.QueryEscape(query)
+	err := c.get(ctx, path, &res)
+	return res.Data, err
+}
+
+
+func (c *Client) SearchManga(ctx context.Context, query string) ([]models.Anime, error) {
+	var res models.AnimeList
+	path := "/manga?sfw=true&limit=24&q=" + url.QueryEscape(query)
+	err := c.get(ctx, path, &res)
+	for i := range res.Data {
+		asManga(&res.Data[i])
+	}
 	return res.Data, err
 }
