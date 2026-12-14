@@ -4,6 +4,7 @@ import Search from "./pages/Search";
 import AnimeDetail from "./pages/AnimeDetail";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
+import MangaDetail from "./pages/MangaDetail";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/search" element={<Search />} />
         <Route path="/anime/:id" element={<AnimeDetail />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/manga/:id" element={< MangaDetail/>} />
       </Routes>
     </>
   );

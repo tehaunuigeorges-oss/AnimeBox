@@ -1,0 +1,60 @@
+.poster-grid {
+    display: flex;
+    gap: 10px;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none
+}
+
+.poster-grid::-webkit-scrollbar {
+    display: none
+}
+
+.section {
+  max-width: 950px;
+  margin: 50px auto 0;
+  padding: 0 16px;
+}
+
+.rangee-wrapper {
+    position: relative;
+}
+
+.fleche {
+    position: absolute;
+    top: 0;
+    bottom: 8px;
+    width: 40px;
+    z-index: 2;
+    background-color: rgba(20, 24, 28, 0.75);
+    color: white;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.fleche--gauche {
+    left: 0;
+    background: transparent;
+    border-radius: 50%
+}
+
+.fleche--droite {
+    right: 0;
+    background: transparent;
+    border-radius: 50%
+}
+
+.rangee-wrapper:hover .fleche {
+    opacity: 1
+}
+
+.fleche {
+    font-size: 2rem;
+
+}
+.titre {
+    color: white;
+}

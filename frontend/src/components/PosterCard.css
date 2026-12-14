@@ -1,6 +1,50 @@
 .img {
     width: 100%;
-    border-radius: 10%;
+    border-radius: 10px;
     aspect-ratio: 2 / 3;
     object-fit: cover;
+    
+}
+
+.poster-card  {
+    position: relative;
+    display: block;
+    flex: 0 0 150px;
+    scroll-snap-align: start;
+    
+
+}
+
+.poster-card .img {
+    transition: transform 0.3s, box-shadow 0.2s;
+}
+
+.poster-card:hover .img {
+    transform: translateY(-4px);
+    box-shadow : 0 0 0 2px #f4a7bb;
+}
+
+.poster-card__title {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(20, 24, 28, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    font-size: 12px;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+
+}
+
+.poster-card:hover .poster-card__title {
+    opacity: 1;
 }

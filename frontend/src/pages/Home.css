@@ -1,15 +1,6 @@
-
 :root {
   --fond1: #272727;
   --fond2: #000000;
-}  
-
-
-.poster-grid {
-    display: grid;
-    gap: 6px;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-
 }
 
 .background {
@@ -17,6 +8,112 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(140deg, var(--fond1), var(--fond2));
+}
+
+
+
+.acceuil {
+  position: relative;
+}
+
+.fond {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  object-fit: cover;
+
+  mask-image:
+    linear-gradient(to right, transparent, black 15%, black 85%, transparent),
+    linear-gradient(to bottom, black 55%, transparent);
+  mask-composite: intersect;
+
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, black 15%, black 85%, transparent),
+    linear-gradient(to bottom, black 55%, transparent);
+  -webkit-mask-composite: source-in;
+}
+
+.fond-text {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.Bigtext {
+  font-size: clamp(2rem, 3.3vw, 3.6rem);
+  max-width: 18ch;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  line-height: 1.05;
+  font-family: "Playfair Display", serif;
+  color: white;
+  text-wrap: balance;
+}
+
+.text {
+  font-size: 1.15rem;
+  font-family: system-ui, sans-serif;
+  color: white;
+  text-wrap: balance;
+  max-width: 40ch;
+  margin: 0 0 20px;
+}
+
+.button-home {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 6px;
+  background-color: #e86a92;
+  color: white;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(232, 106, 146, 0.35);
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.button-home:hover {
+  background-color: #f07fa3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(232, 106, 146, 0.5);
+}
+
+.button-home:active {
+  transform: translateY(0);
+}
+
+
+
+.switch-bar {
+  max-width: 950px;
+  margin: 32px auto 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.switch-label {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #678;
+  transition: color 0.2s;
+}
+
+.switch-label.actif {
+  color: #f4a7bb;
 }
 
 .switch-fleur {
@@ -27,11 +124,12 @@
 }
 
 .switch-fleur img {
-  transition: transform 0.3s;
-  width: 48px;
-  height: 48px;
   display: block;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.3s;
 }
+
 .switch-fleur:hover img {
   transform: rotate(45deg);
 }
