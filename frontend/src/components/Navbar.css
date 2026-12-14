@@ -3,33 +3,31 @@
   top: 0;
   z-index: 10;
   width: 100%;
-  background: transparent;
+  background: rgba(20, 24, 28, 0.6);
   backdrop-filter: blur(8px);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
-  gap: 32px;
-  max-width: 1100px;
+  gap: 24px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 10px 24px;
   box-sizing: border-box;
 }
+
 
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #fff;
+  flex-shrink: 0;
+  margin-right: auto;
   text-decoration: none;
-  font-size: 22px;
-  font-weight: 700;
-  margin-right: auto; 
 }
 
 .nav-logo {
-  height: 50px;
+  height: 40px;
   width: auto;
   display: block;
 }
@@ -38,7 +36,8 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
+  flex-shrink: 0;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -47,10 +46,11 @@
 .nav-links a {
   color: #9ab;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color 0.15s;
 }
 
@@ -59,9 +59,19 @@
   color: #ff9ef2;
 }
 
+.nav-search {
+  position: relative;
+  flex-shrink: 0;
+  width: 180px;
+}
+
+.nav-search form {
+  margin: 0;
+}
 
 .nav-search input {
-  width: 160px;
+  width: 100%;
+  box-sizing: border-box;
   padding: 6px 12px;
   border: none;
   border-radius: 999px;
@@ -69,7 +79,7 @@
   color: #fff;
   font-size: 13px;
   outline: none;
-  transition: background 0.15s, width 0.2s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .nav-search input::placeholder {
@@ -79,13 +89,8 @@
 .nav-search input:focus {
   background: #fff;
   color: #14181c;
-  width: 200px;
 }
 
-
-.nav-search {
-  position: relative;
-}
 
 .nav-suggestions {
   position: absolute;
@@ -110,7 +115,7 @@
   border: none;
   background: none;
   color: #cfd8dc;
-  font-family: system-ui, sans-serif;
+  font-family: inherit;
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -148,4 +153,44 @@
   border-top: 1px solid #456;
   color: #f4a7bb;
   font-weight: 700;
+}
+
+
+@media (max-width: 1050px) {
+  .nav-inner {
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-search {
+    width: 140px;
+  }
+}
+
+
+@media (max-width: 860px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
 }
