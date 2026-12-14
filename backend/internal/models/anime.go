@@ -64,7 +64,6 @@ type Anime struct {
 	Themes         []Named `json:"themes"`
 	Demographics   []Named `json:"demographics"`
 
-	// Champs remplis seulement pour les mangas.
 	Chapters  int     `json:"chapters"`
 	Volumes   int     `json:"volumes"`
 	Authors   []Named `json:"authors"`
@@ -78,7 +77,7 @@ type Anime struct {
 	} `json:"published"`
 	Serializations []Named `json:"serializations"`
 
-	// Kind vaut "manga" pour un manga et reste vide pour un anime.
+
 	Kind string `json:"kind,omitempty"`
 }
 
