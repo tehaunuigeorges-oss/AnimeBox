@@ -4,6 +4,7 @@ import { getJSON } from "../api/client";
 import FavoriButton from "../components/FavoriButton";
 import StarRating from "../components/StarRating";
 import Communaute from "../components/Communaute";
+import Personnes from "../components/Personnes";
 import "./AnimeDetail.css";
 
 const onglets = [
@@ -157,12 +158,7 @@ function MangaDetail() {
           </div>
 
           <div className="onglet-contenu">
-            {onglet === "personnages" && (
-              <p className="onglet-vide">
-                Les personnages arriveront quand la route /manga/{id}/characters
-                existera côté back-end.
-              </p>
-            )}
+            {onglet === "personnages" && <Personnes id={anime.mal_id} kind="manga" section="characters" />}
 
             {onglet === "details" && (
               <>
