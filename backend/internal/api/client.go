@@ -7,11 +7,11 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"sync"
 	"time"
-	"net/url"
 )
 
 var ErrNotFound = errors.New("ressource introuvable")
@@ -29,15 +29,17 @@ type Client struct {
 	baseURL string
 	http    *http.Client
 
-	mu    sync.Mutex
-	cache map[string]cached
+	mu        sync.Mutex
+	cache     map[string]cached
+	community map[string]communityCached
 }
 
 func New(baseURL string) *Client {
 	return &Client{
-		baseURL: strings.TrimRight(baseURL, "/"),
-		http:    &http.Client{Timeout: 30 * time.Second},
-		cache:   map[string]cached{},
+		baseURL:   strings.TrimRight(baseURL, "/"),
+		http:      &http.Client{Timeout: 30 * time.Second},
+		cache:     map[string]cached{},
+		community: map[string]communityCached{},
 	}
 }
 
@@ -162,14 +164,12 @@ func (c *Client) Manga(ctx context.Context, id int) (models.Anime, error) {
 	return res.Data, err
 }
 
-
 func (c *Client) SearchAnime(ctx context.Context, query string) ([]models.Anime, error) {
 	var res models.AnimeList
 	path := "/anime?sfw=true&limit=24&q=" + url.QueryEscape(query)
 	err := c.get(ctx, path, &res)
 	return res.Data, err
 }
-
 
 func (c *Client) SearchManga(ctx context.Context, query string) ([]models.Anime, error) {
 	var res models.AnimeList
@@ -179,4 +179,71 @@ func (c *Client) SearchManga(ctx context.Context, query string) ([]models.Anime,
 		asManga(&res.Data[i])
 	}
 	return res.Data, err
+}
+
+const (
+	maxReviews    = 5
+	maxReviewSize = 700
+)
+
+type communityCached struct {
+	data    models.Community
+	expires time.Time
+}
+
+// Community renvoie les votes et les avis de MyAnimeList pour un anime ou un manga.
+// kind vaut "manga" pour un manga et "" pour un anime. Le résultat est gardé en cache.
+func (c *Client) Community(ctx context.Context, kind string, id int) (models.Community, error) {
+	section := "anime"
+	if kind == "manga" {
+		section = "manga"
+	}
+	key := fmt.Sprintf("%s/%d", section, id)
+
+	c.mu.Lock()
+	entry, ok := c.community[key]
+	c.mu.Unlock()
+	if ok && time.Now().Before(entry.expires) {
+		return entry.data, nil
+	}
+
+	// Deux appels à la suite : l'API limite le nombre de requêtes par seconde.
+	var stats struct {
+		Data struct {
+			Total  int            `json:"total"`
+			Scores []models.Votes `json:"scores"`
+		} `json:"data"`
+	}
+	if err := c.get(ctx, fmt.Sprintf("/%s/%d/statistics", section, id), &stats); err != nil {
+		return models.Community{}, err
+	}
+	var revs struct {
+		Data []struct {
+			models.Review
+			IsSpoiler     bool `json:"is_spoiler"`
+			IsPreliminary bool `json:"is_preliminary"`
+		} `json:"data"`
+	}
+	if err := c.get(ctx, fmt.Sprintf("/%s/%d/reviews", section, id), &revs); err != nil {
+		return models.Community{}, err
+	}
+
+	out := models.Community{Total: stats.Data.Total, Votes: stats.Data.Scores, Reviews: []models.Review{}}
+	for _, r := range revs.Data {
+		if r.IsSpoiler || r.IsPreliminary {
+			continue
+		}
+		if runes := []rune(r.Text); len(runes) > maxReviewSize {
+			r.Text = string(runes[:maxReviewSize]) + "…"
+		}
+		out.Reviews = append(out.Reviews, r.Review)
+		if len(out.Reviews) == maxReviews {
+			break
+		}
+	}
+
+	c.mu.Lock()
+	c.community[key] = communityCached{data: out, expires: time.Now().Add(cacheTTL)}
+	c.mu.Unlock()
+	return out, nil
 }

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getJSON } from "../api/client";
 import FavoriButton from "../components/FavoriButton";
+import StarRating from "../components/StarRating";
+import Communaute from "../components/Communaute";
 import "./AnimeDetail.css";
 
 const onglets = [
@@ -121,6 +123,7 @@ function MangaDetail() {
           )}
 
           <FavoriButton id={anime.mal_id} kind="manga" />
+          <StarRating id={anime.mal_id} kind="manga" />
 
           {anime.synopsis && <p className="detail-synopsis">{anime.synopsis}</p>}
 
@@ -174,6 +177,7 @@ function MangaDetail() {
           </div>
         </div>
       </div>
+      <Communaute id={anime.mal_id} kind="manga" />
     </div>
   );
 }

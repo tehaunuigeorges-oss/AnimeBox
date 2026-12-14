@@ -1,0 +1,78 @@
+.mes-notes {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+  font-family: system-ui, sans-serif;
+  color: #9ab;
+}
+
+.mes-notes-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #2c3440;
+}
+
+.mes-notes-entete h1 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.mes-notes-entete p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.mes-notes-entete strong {
+  color: #fff;
+}
+
+.notes-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 18px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-carte img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #2c3440;
+  transition: box-shadow 0.15s;
+}
+
+.note-carte a:hover img {
+  box-shadow: 0 0 0 2px #f4a7bb;
+}
+
+.note-etoiles {
+  margin: 6px 0 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #f4c15d;
+}
+
+.note-avis {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #9ab;
+}
+
+.notes-vide {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9ab;
+}

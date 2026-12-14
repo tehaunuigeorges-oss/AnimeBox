@@ -23,3 +23,18 @@ export async function postJSON(path) {
   const res = await fetch(API_URL + path, { method: "POST" });
   return lire(res);
 }
+
+export async function putJSON(path, body) {
+  const res = await fetch(API_URL + path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  return lire(res);
+}
+
+
+export async function deleteJSON(path) {
+  const res = await fetch(API_URL + path, { method: "DELETE" });
+  return lire(res);
+}

@@ -28,7 +28,10 @@ func routes(client *api.Client, store *favorites.Store, rates *ratings.Store) ht
 	mux.HandleFunc("POST /manga/favoris/{id}", handleAddFavorite(client.Manga, store))
 	mux.HandleFunc("POST /manga/favoris/{id}/supprimer", handleRemoveFavorite(store, "manga"))
 
-	// Notes
+	// Communauté (Jikan)
+	mux.HandleFunc("GET /anime/{id}/communaute", handleCommunity(client, ""))
+	mux.HandleFunc("GET /manga/{id}/communaute", handleCommunity(client, "manga"))
+
 	mux.HandleFunc("GET /notes", handleRatings(rates))
 	mux.HandleFunc("GET /anime/{id}/note", handleGetRating(rates, ""))
 	mux.HandleFunc("PUT /anime/{id}/note", handleSetRating(client.Anime, rates))

@@ -34,38 +34,40 @@ type Aired struct {
 }
 
 type Anime struct {
-	ID            int      `json:"mal_id"`
-	URL           string   `json:"url"`
-	Images        Images   `json:"images"`
-	Trailer       Trailer  `json:"trailer"`
-	Approved      bool     `json:"approved"`
-	Titles        []Title  `json:"titles"`
-	Title         string   `json:"title"`
-	TitleEnglish  string   `json:"title_english"`
-	TitleJapanese string   `json:"title_japanese"`
-	TitleSynonyms []string `json:"title_synonyms"`
-	Type          string   `json:"type"`
-	Source        string   `json:"source"`
-	Episodes      int      `json:"episodes"`
-	Status        string   `json:"status"`
-	Airing        bool     `json:"airing"`
-	Aired         Aired    `json:"aired"`
-	Duration      string   `json:"duration"`
-	Rating        string   `json:"rating"`
-	Synopsis      string   `json:"synopsis"`
-	Background    string   `json:"background"`
-	Year          int      `json:"year"`
-	Producers      []Named `json:"producers"`
-	Licensors      []Named `json:"licensors"`
-	Studios        []Named `json:"studios"`
-	Genres         []Named `json:"genres"`
-	ExplicitGenres []Named `json:"explicit_genres"`
-	Themes         []Named `json:"themes"`
-	Demographics   []Named `json:"demographics"`
-	Chapters  int     `json:"chapters"`
-	Volumes   int     `json:"volumes"`
-	Authors   []Named `json:"authors"`
-	Published struct {
+	ID             int      `json:"mal_id"`
+	URL            string   `json:"url"`
+	Images         Images   `json:"images"`
+	Trailer        Trailer  `json:"trailer"`
+	Approved       bool     `json:"approved"`
+	Titles         []Title  `json:"titles"`
+	Title          string   `json:"title"`
+	TitleEnglish   string   `json:"title_english"`
+	TitleJapanese  string   `json:"title_japanese"`
+	TitleSynonyms  []string `json:"title_synonyms"`
+	Type           string   `json:"type"`
+	Source         string   `json:"source"`
+	Episodes       int      `json:"episodes"`
+	Status         string   `json:"status"`
+	Airing         bool     `json:"airing"`
+	Aired          Aired    `json:"aired"`
+	Duration       string   `json:"duration"`
+	Rating         string   `json:"rating"`
+	Synopsis       string   `json:"synopsis"`
+	Background     string   `json:"background"`
+	Year           int      `json:"year"`
+	Score          float64  `json:"score"`
+	ScoredBy       int      `json:"scored_by"`
+	Producers      []Named  `json:"producers"`
+	Licensors      []Named  `json:"licensors"`
+	Studios        []Named  `json:"studios"`
+	Genres         []Named  `json:"genres"`
+	ExplicitGenres []Named  `json:"explicit_genres"`
+	Themes         []Named  `json:"themes"`
+	Demographics   []Named  `json:"demographics"`
+	Chapters       int      `json:"chapters"`
+	Volumes        int      `json:"volumes"`
+	Authors        []Named  `json:"authors"`
+	Published      struct {
 		String string `json:"string"`
 		Prop   struct {
 			From struct {
@@ -74,7 +76,7 @@ type Anime struct {
 		} `json:"prop"`
 	} `json:"published"`
 	Serializations []Named `json:"serializations"`
-	Kind string `json:"kind,omitempty"`
+	Kind           string  `json:"kind,omitempty"`
 }
 
 type AnimeList struct {
@@ -83,4 +85,32 @@ type AnimeList struct {
 
 type AnimeDetail struct {
 	Data Anime `json:"data"`
+}
+
+// Votes regroupe le nombre de votes reçus pour une note de 1 à 10.
+type Votes struct {
+	Score      int     `json:"score"`
+	Votes      int     `json:"votes"`
+	Percentage float64 `json:"percentage"`
+}
+
+type Reviewer struct {
+	Username string `json:"username"`
+	Images   Images `json:"images"`
+}
+
+type Review struct {
+	ID    int      `json:"mal_id"`
+	URL   string   `json:"url"`
+	Date  string   `json:"date"`
+	Score int      `json:"score"`
+	Text  string   `json:"review"`
+	User  Reviewer `json:"user"`
+}
+
+// Community regroupe la répartition des votes et les avis de MyAnimeList.
+type Community struct {
+	Total   int      `json:"total"`
+	Votes   []Votes  `json:"votes"`
+	Reviews []Review `json:"reviews"`
 }

@@ -1,0 +1,93 @@
+.notation {
+  margin: 0 0 20px;
+  font-family: system-ui, sans-serif;
+}
+
+.notation-etoiles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.etoile {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  line-height: 28px;
+  color: #456;
+}
+
+.etoile::before {
+  content: "★";
+}
+
+.etoile.pleine,
+.etoile.moitie {
+  color: #f4c15d;
+}
+.etoile.moitie::before {
+  background: linear-gradient(90deg, #f4c15d 50%, #456 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.etoile button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.moitie-gauche { left: 0; }
+.moitie-droite { right: 0; }
+
+.etoile button:disabled {
+  cursor: wait;
+}
+
+.notation-valeur {
+  margin-left: 10px;
+  font-size: 14px;
+  color: #9ab;
+}
+
+.notation-retirer,
+.notation-avis button {
+  padding: 4px 10px;
+  border: 1px solid #456;
+  border-radius: 6px;
+  background: none;
+  color: #9ab;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.notation-retirer {
+  margin-left: 8px;
+}
+
+.notation-avis {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 480px;
+}
+
+.notation-avis textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #456;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
