@@ -55,7 +55,6 @@ type Anime struct {
 	Synopsis      string   `json:"synopsis"`
 	Background    string   `json:"background"`
 	Year          int      `json:"year"`
-
 	Producers      []Named `json:"producers"`
 	Licensors      []Named `json:"licensors"`
 	Studios        []Named `json:"studios"`
@@ -63,8 +62,6 @@ type Anime struct {
 	ExplicitGenres []Named `json:"explicit_genres"`
 	Themes         []Named `json:"themes"`
 	Demographics   []Named `json:"demographics"`
-
-	// Champs remplis seulement pour les mangas.
 	Chapters  int     `json:"chapters"`
 	Volumes   int     `json:"volumes"`
 	Authors   []Named `json:"authors"`
@@ -77,8 +74,6 @@ type Anime struct {
 		} `json:"prop"`
 	} `json:"published"`
 	Serializations []Named `json:"serializations"`
-
-	// Kind vaut "manga" pour un manga et reste vide pour un anime.
 	Kind string `json:"kind,omitempty"`
 }
 

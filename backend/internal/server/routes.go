@@ -3,11 +3,12 @@ package server
 import (
 	"backend/internal/api"
 	"backend/internal/favorites"
+	"backend/internal/ratings"
 	"log"
 	"net/http"
 )
 
-func routes(client *api.Client, store *favorites.Store) http.Handler {
+func routes(client *api.Client, store *favorites.Store, rates *ratings.Store) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome(client))
 	// Côté anime
@@ -26,6 +27,16 @@ func routes(client *api.Client, store *favorites.Store) http.Handler {
 	mux.HandleFunc("POST /favoris/{id}/supprimer", handleRemoveFavorite(store, ""))
 	mux.HandleFunc("POST /manga/favoris/{id}", handleAddFavorite(client.Manga, store))
 	mux.HandleFunc("POST /manga/favoris/{id}/supprimer", handleRemoveFavorite(store, "manga"))
+
+	// Notes
+	mux.HandleFunc("GET /notes", handleRatings(rates))
+	mux.HandleFunc("GET /anime/{id}/note", handleGetRating(rates, ""))
+	mux.HandleFunc("PUT /anime/{id}/note", handleSetRating(client.Anime, rates))
+	mux.HandleFunc("DELETE /anime/{id}/note", handleRemoveRating(rates, ""))
+	mux.HandleFunc("GET /manga/{id}/note", handleGetRating(rates, "manga"))
+	mux.HandleFunc("PUT /manga/{id}/note", handleSetRating(client.Manga, rates))
+	mux.HandleFunc("DELETE /manga/{id}/note", handleRemoveRating(rates, "manga"))
+
 	mux.HandleFunc("/", handleNotFound)
 	protection := http.NewCrossOriginProtection()
 	if err := protection.AddTrustedOrigin(frontOrigin); err != nil {
