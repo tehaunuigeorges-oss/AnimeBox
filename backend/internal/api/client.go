@@ -16,8 +16,6 @@ import (
 
 var ErrNotFound = errors.New("ressource introuvable")
 
-// cacheTTL : durée pendant laquelle une liste reste en mémoire, pour ne pas
-// dépasser la limite de requêtes de l'API à chaque changement de page ou de filtre.
 const cacheTTL = 10 * time.Minute
 
 type cached struct {
@@ -178,5 +176,22 @@ func (c *Client) SearchManga(ctx context.Context, query string) ([]models.Anime,
 	for i := range res.Data {
 		asManga(&res.Data[i])
 	}
+	return res.Data, err
+}
+
+func (c *Client) Characters(ctx context.Context, id int) ([]models.Character, error) {
+	var res struct {
+		Data []models.Character `json:"data"`
+	}
+	err := c.get(ctx, fmt.Sprintf("/anime/%d/characters", id), &res)
+	return res.Data, err
+}
+
+
+func (c *Client) Staff(ctx context.Context, id int) ([]models.StaffMember, error) {
+	var res struct {
+		Data []models.StaffMember `json:"data"`
+	}
+	err := c.get(ctx, fmt.Sprintf("/anime/%d/staff", id), &res)
 	return res.Data, err
 }

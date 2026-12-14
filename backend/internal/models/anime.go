@@ -89,3 +89,25 @@ type AnimeList struct {
 type AnimeDetail struct {
 	Data Anime `json:"data"`
 }
+
+type Person struct {
+	ID     int    `json:"mal_id"`
+	Name   string `json:"name"`
+	Images Images `json:"images"`
+}
+
+type VoiceActor struct {
+	Person   Person `json:"person"`
+	Language string `json:"language"`
+}
+
+type Character struct {
+	Character   Person       `json:"character"`
+	Role        string       `json:"role"`
+	VoiceActors []VoiceActor `json:"voice_actors"`
+}
+
+type StaffMember struct {
+	Person    Person   `json:"person"`
+	Positions []string `json:"positions"`
+}
