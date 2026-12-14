@@ -10,6 +10,8 @@ import Catalogue from "./pages/Catalogue";
 import Favoris from "./pages/Favoris";
 import MesNotes from "./pages/MesNotes";
 import APropos from "./pages/APropos";
+import Connexion from "./pages/Connexion";
+import Inscription from "./pages/Inscription";
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="/favoris" element={<Favoris />} />
         <Route path="/notes" element={<MesNotes />} />
         <Route path="/a-propos" element={<APropos />} />
+        <Route path="/connexion" element={<Connexion />} />
+        <Route path="/inscription" element={<Inscription />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
