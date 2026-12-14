@@ -1,0 +1,122 @@
+.communaute {
+  position: relative;
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 0 20px 60px;
+  font-family: system-ui, sans-serif;
+  color: #9ab;
+}
+
+.communaute h2 {
+  margin: 0 0 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2c3440;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.communaute-total {
+  margin: 10px 0 16px;
+  font-size: 13px;
+}
+
+.communaute-vide {
+  font-size: 14px;
+}
+
+/* Histogramme des votes de 1 à 10 */
+.histogramme {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  max-width: 420px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.histogramme li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding-bottom: 18px;
+  box-sizing: border-box;
+}
+
+.histogramme-barre {
+  display: block;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background-color: #456;
+  transition: background-color 0.15s;
+}
+
+.histogramme li:hover .histogramme-barre {
+  background-color: #f4a7bb;
+}
+
+.histogramme-note {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Avis */
+.avis-liste {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avis {
+  padding: 14px 16px;
+  border: 1px solid #2c3440;
+  border-radius: 8px;
+  background-color: rgba(20, 24, 28, 0.6);
+}
+
+.avis header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.avis header img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avis header strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.avis-note {
+  margin-left: auto;
+  font-size: 13px;
+  color: #f4c15d;
+}
+
+.avis p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.avis a {
+  font-size: 12px;
+  color: #f4a7bb;
+}

@@ -8,6 +8,8 @@ import MangaDetail from "./pages/MangaDetail";
 import Footer from "./components/Footer";
 import Catalogue from "./pages/Catalogue";
 import Favoris from "./pages/Favoris";
+import MesNotes from "./pages/MesNotes";
+import APropos from "./pages/APropos";
 
 function App() {
   return (
@@ -17,15 +19,18 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<Search />} />
         <Route path="/anime/:id" element={<AnimeDetail />} />
+        <Route path="/manga/:id" element={<MangaDetail />} />
         <Route path="/collection" element={<Catalogue kind="anime" />} />
         <Route path="/mangas" element={<Catalogue kind="manga" />} />
+        <Route path="/favoris" element={<Favoris />} />
+        <Route path="/notes" element={<MesNotes />} />
+        <Route path="/a-propos" element={<APropos />} />
         <Route path="*" element={<NotFound />} />
-        <Route path="/manga/:id" element={< MangaDetail/>} />
-           <Route path="/favoris" element={<Favoris />} />
       </Routes>
       <Footer />
     </>
   );
 }
+
 
 export default App;

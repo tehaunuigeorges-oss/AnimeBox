@@ -81,6 +81,7 @@ function Navbar() {
           <li><NavLink to="/collection">Animés</NavLink></li>
           <li><NavLink to="/mangas">Mangas</NavLink></li>
           <li><NavLink to="/favoris">Favoris</NavLink></li>
+          <li><NavLink to="/notes">Mes notes</NavLink></li>
         </ul>
 
         <div className="nav-search" ref={zoneRecherche}>

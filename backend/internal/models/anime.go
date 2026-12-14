@@ -55,6 +55,8 @@ type Anime struct {
 	Synopsis      string   `json:"synopsis"`
 	Background    string   `json:"background"`
 	Year          int      `json:"year"`
+	Score         float64  `json:"score"`
+	ScoredBy      int      `json:"scored_by"`
 
 	Producers      []Named `json:"producers"`
 	Licensors      []Named `json:"licensors"`
@@ -76,7 +78,6 @@ type Anime struct {
 		} `json:"prop"`
 	} `json:"published"`
 	Serializations []Named `json:"serializations"`
-
 
 	Kind string `json:"kind,omitempty"`
 }
@@ -109,4 +110,32 @@ type Character struct {
 type StaffMember struct {
 	Person    Person   `json:"person"`
 	Positions []string `json:"positions"`
+}
+
+// Votes regroupe le nombre de votes reçus pour une note de 1 à 10.
+type Votes struct {
+	Score      int     `json:"score"`
+	Votes      int     `json:"votes"`
+	Percentage float64 `json:"percentage"`
+}
+
+type Reviewer struct {
+	Username string `json:"username"`
+	Images   Images `json:"images"`
+}
+
+type Review struct {
+	ID    int      `json:"mal_id"`
+	URL   string   `json:"url"`
+	Date  string   `json:"date"`
+	Score int      `json:"score"`
+	Text  string   `json:"review"`
+	User  Reviewer `json:"user"`
+}
+
+// Community regroupe la répartition des votes et les avis de MyAnimeList.
+type Community struct {
+	Total   int      `json:"total"`
+	Votes   []Votes  `json:"votes"`
+	Reviews []Review `json:"reviews"`
 }
