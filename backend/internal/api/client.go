@@ -31,6 +31,7 @@ type Client struct {
 
 	mu    sync.Mutex
 	cache map[string]cached
+	genres map[string]cachedGenres
 }
 
 func New(baseURL string) *Client {
@@ -38,6 +39,7 @@ func New(baseURL string) *Client {
 		baseURL: strings.TrimRight(baseURL, "/"),
 		http:    &http.Client{Timeout: 30 * time.Second},
 		cache:   map[string]cached{},
+		genres:  map[string]cachedGenres{},
 	}
 }
 
