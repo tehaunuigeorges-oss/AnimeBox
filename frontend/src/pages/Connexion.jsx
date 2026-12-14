@@ -1,4 +1,2 @@
-function Connexion() {           
-
-    }
-    export default Connexion;
+function Connexion() {}
+export default Connexion;

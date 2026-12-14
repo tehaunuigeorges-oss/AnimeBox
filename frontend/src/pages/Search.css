@@ -50,8 +50,6 @@
   background-color: #f07fa3;
 }
 
-
-
 .search-types {
   display: flex;
   gap: 18px;
@@ -82,8 +80,6 @@
   border-bottom-color: #fff;
 }
 
-
-
 .search-message {
   margin: 0 0 16px;
   font-size: 14px;
@@ -96,12 +92,9 @@
   gap: 12px;
 }
 
-
 .search-grid .poster-card {
   flex: none;
 }
-
-
 
 .search-easter {
   color: #cfd8dc;

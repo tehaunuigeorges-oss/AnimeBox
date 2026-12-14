@@ -18,11 +18,9 @@ const saisons = {
   fall: "Automne",
 };
 
-
 function noms(liste) {
   return (liste ?? []).map((x) => x.name);
 }
-
 
 function Tags({ valeurs }) {
   return (
@@ -35,7 +33,6 @@ function Tags({ valeurs }) {
     </div>
   );
 }
-
 
 function LigneDetail({ label, children }) {
   return (
@@ -65,11 +62,11 @@ function AnimeDetail() {
   }, [id]);
 
   if (loading) return <p className="detail-message">Chargement…</p>;
-  if (error === "introuvable") return <p className="detail-message">Animé introuvable</p>;
+  if (error === "introuvable")
+    return <p className="detail-message">Animé introuvable</p>;
   if (error) return <p className="detail-message">Erreur : {error}</p>;
 
   const poster = anime.images.jpg.large_image_url;
-
 
   const annee =
     anime.year > 0
@@ -87,11 +84,11 @@ function AnimeDetail() {
     episodes = "En cours";
   }
 
-  
   const meta = [annee, anime.type, episodes, anime.duration].filter(Boolean);
 
-  const saison = anime.season ? `${saisons[anime.season]} ${annee ?? ""}`.trim() : null;
-
+  const saison = anime.season
+    ? `${saisons[anime.season]} ${annee ?? ""}`.trim()
+    : null;
 
   const details = [
     { label: "Studio", valeurs: studios },
@@ -134,7 +131,9 @@ function AnimeDetail() {
 
         <div className="detail-infos">
           <h1 className="detail-titre">{anime.title}</h1>
-          {anime.title_japanese && <p className="detail-titre-jp">{anime.title_japanese}</p>}
+          {anime.title_japanese && (
+            <p className="detail-titre-jp">{anime.title_japanese}</p>
+          )}
 
           {meta.length > 0 && <p className="detail-meta">{meta.join(" · ")}</p>}
 
@@ -146,13 +145,16 @@ function AnimeDetail() {
 
           {anime.score > 0 && (
             <p className="detail-score">
-              ★ {anime.score.toLocaleString("fr-FR")} <span>sur MyAnimeList</span>
+              ★ {anime.score.toLocaleString("fr-FR")}{" "}
+              <span>sur MyAnimeList</span>
             </p>
           )}
 
           <FavoriButton id={anime.mal_id} kind="anime" />
 
-          {anime.synopsis && <p className="detail-synopsis">{anime.synopsis}</p>}
+          {anime.synopsis && (
+            <p className="detail-synopsis">{anime.synopsis}</p>
+          )}
 
           {anime.trailer?.embed_url &&
             (trailerVisible ? (
@@ -193,13 +195,15 @@ function AnimeDetail() {
           <div className="onglet-contenu">
             {onglet === "personnages" && (
               <p className="onglet-vide">
-                Les personnages arriveront quand la route /anime/{id}/characters existera côté back-end.
+                Les personnages arriveront quand la route /anime/{id}/characters
+                existera côté back-end.
               </p>
             )}
 
             {onglet === "staff" && (
               <p className="onglet-vide">
-                Le staff arrivera quand la route /anime/{id}/staff existera côté back-end.
+                Le staff arrivera quand la route /anime/{id}/staff existera côté
+                back-end.
               </p>
             )}
 
@@ -212,7 +216,9 @@ function AnimeDetail() {
                 ))}
                 {titresAlternatifs.length > 0 && (
                   <LigneDetail label="Titres alternatifs">
-                    <p className="detail-texte">{titresAlternatifs.join(", ")}</p>
+                    <p className="detail-texte">
+                      {titresAlternatifs.join(", ")}
+                    </p>
                   </LigneDetail>
                 )}
               </>

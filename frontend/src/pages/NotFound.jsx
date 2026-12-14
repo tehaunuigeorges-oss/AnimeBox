@@ -1,5 +1,2 @@
-
-function NotFound() {           
-
-    }
-    export default NotFound;
+function NotFound() {}
+export default NotFound;

@@ -10,8 +10,6 @@
   background: linear-gradient(140deg, var(--fond1), var(--fond2));
 }
 
-
-
 .acceuil {
   position: relative;
 }
@@ -77,7 +75,10 @@
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(232, 106, 146, 0.35);
-  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .button-home:hover {
@@ -89,8 +90,6 @@
 .button-home:active {
   transform: translateY(0);
 }
-
-
 
 .switch-bar {
   max-width: 950px;

@@ -9,7 +9,7 @@ function Search() {
   const q = searchParams.get("q") ?? "";
   const type = searchParams.get("type") ?? "anime";
 
-  const [texte, setTexte] = useState(q); 
+  const [texte, setTexte] = useState(q);
   const [resultats, setResultats] = useState([]);
   const [easterEgg, setEasterEgg] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,6 @@ function Search() {
   useEffect(() => {
     setTexte(q);
   }, [q]);
-
 
   useEffect(() => {
     setEasterEgg(null);
@@ -67,7 +66,11 @@ function Search() {
         <input
           type="search"
           className="search-input"
-          placeholder={type === "manga" ? "Titre ou auteur d'un manga…" : "Titre d'un animé…"}
+          placeholder={
+            type === "manga"
+              ? "Titre ou auteur d'un manga…"
+              : "Titre d'un animé…"
+          }
           value={texte}
           onChange={(e) => setTexte(e.target.value)}
           aria-label="Rechercher"
@@ -134,7 +137,9 @@ function Search() {
       )}
 
       {!q && !loading && (
-        <p className="search-message">Tape le titre d'un animé ou d'un manga pour commencer.</p>
+        <p className="search-message">
+          Tape le titre d'un animé ou d'un manga pour commencer.
+        </p>
       )}
     </div>
   );

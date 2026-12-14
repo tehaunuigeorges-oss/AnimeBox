@@ -52,7 +52,8 @@ function MangaDetail() {
   }, [id]);
 
   if (loading) return <p className="detail-message">Chargement…</p>;
-  if (error === "introuvable") return <p className="detail-message">Manga introuvable</p>;
+  if (error === "introuvable")
+    return <p className="detail-message">Manga introuvable</p>;
   if (error) return <p className="detail-message">Erreur : {error}</p>;
 
   const poster = anime.images.jpg.large_image_url;
@@ -65,15 +66,23 @@ function MangaDetail() {
   const volumes = anime.volumes > 0 ? `${anime.volumes} volumes` : null;
   const enCours = anime.status === "Publishing" ? "En cours" : null;
 
-  const meta = [annee, anime.type, chapitres ?? enCours, volumes].filter(Boolean);
+  const meta = [annee, anime.type, chapitres ?? enCours, volumes].filter(
+    Boolean,
+  );
 
   const details = [
     { label: "Auteurs", valeurs: auteurs },
     { label: "Magazine", valeurs: noms(anime.serializations) },
     { label: "Statut", valeurs: [anime.status] },
     { label: "Publication", valeurs: [anime.published?.string] },
-    { label: "Chapitres", valeurs: [anime.chapters > 0 ? String(anime.chapters) : null] },
-    { label: "Volumes", valeurs: [anime.volumes > 0 ? String(anime.volumes) : null] },
+    {
+      label: "Chapitres",
+      valeurs: [anime.chapters > 0 ? String(anime.chapters) : null],
+    },
+    {
+      label: "Volumes",
+      valeurs: [anime.volumes > 0 ? String(anime.volumes) : null],
+    },
   ]
     .map((d) => ({ ...d, valeurs: d.valeurs.filter(Boolean) }))
     .filter((d) => d.valeurs.length > 0);
@@ -104,7 +113,9 @@ function MangaDetail() {
 
         <div className="detail-infos">
           <h1 className="detail-titre">{anime.title}</h1>
-          {anime.title_japanese && <p className="detail-titre-jp">{anime.title_japanese}</p>}
+          {anime.title_japanese && (
+            <p className="detail-titre-jp">{anime.title_japanese}</p>
+          )}
 
           {meta.length > 0 && <p className="detail-meta">{meta.join(" · ")}</p>}
 
@@ -116,13 +127,16 @@ function MangaDetail() {
 
           {anime.score > 0 && (
             <p className="detail-score">
-              ★ {anime.score.toLocaleString("fr-FR")} <span>sur MyAnimeList</span>
+              ★ {anime.score.toLocaleString("fr-FR")}{" "}
+              <span>sur MyAnimeList</span>
             </p>
           )}
 
           <FavoriButton id={anime.mal_id} kind="manga" />
 
-          {anime.synopsis && <p className="detail-synopsis">{anime.synopsis}</p>}
+          {anime.synopsis && (
+            <p className="detail-synopsis">{anime.synopsis}</p>
+          )}
 
           <div className="onglets" role="tablist">
             {onglets.map((o) => (
@@ -142,7 +156,8 @@ function MangaDetail() {
           <div className="onglet-contenu">
             {onglet === "personnages" && (
               <p className="onglet-vide">
-                Les personnages arriveront quand la route /manga/{id}/characters existera côté back-end.
+                Les personnages arriveront quand la route /manga/{id}/characters
+                existera côté back-end.
               </p>
             )}
 
@@ -155,7 +170,9 @@ function MangaDetail() {
                 ))}
                 {titresAlternatifs.length > 0 && (
                   <LigneDetail label="Titres alternatifs">
-                    <p className="detail-texte">{titresAlternatifs.join(", ")}</p>
+                    <p className="detail-texte">
+                      {titresAlternatifs.join(", ")}
+                    </p>
                   </LigneDetail>
                 )}
               </>
