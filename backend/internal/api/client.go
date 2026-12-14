@@ -181,11 +181,12 @@ func (c *Client) SearchManga(ctx context.Context, query string) ([]models.Anime,
 	return res.Data, err
 }
 
-func (c *Client) Characters(ctx context.Context, id int) ([]models.Character, error) {
+// Characters renvoie les personnages d'un anime (kind "") ou d'un manga (kind "manga").
+func (c *Client) Characters(ctx context.Context, kind string, id int) ([]models.Character, error) {
 	var res struct {
 		Data []models.Character `json:"data"`
 	}
-	err := c.get(ctx, fmt.Sprintf("/anime/%d/characters", id), &res)
+	err := c.get(ctx, fmt.Sprintf("/%s/%d/characters", sectionOf(kind), id), &res)
 	return res.Data, err
 }
 
@@ -262,4 +263,12 @@ func (c *Client) Community(ctx context.Context, kind string, id int) (models.Com
 	c.community[key] = communityCached{data: out, expires: time.Now().Add(cacheTTL)}
 	c.mu.Unlock()
 	return out, nil
+}
+
+// sectionOf donne le préfixe d'URL de l'API : "manga" pour un manga, "anime" sinon.
+func sectionOf(kind string) string {
+	if kind == "manga" {
+		return "manga"
+	}
+	return "anime"
 }

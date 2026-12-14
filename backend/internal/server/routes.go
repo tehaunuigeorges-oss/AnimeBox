@@ -3,7 +3,9 @@ package server
 import (
 	"backend/internal/api"
 	"backend/internal/favorites"
+	"backend/internal/models"
 	"backend/internal/ratings"
+	"context"
 	"log"
 	"net/http"
 )
@@ -12,12 +14,12 @@ func routes(client *api.Client, store *favorites.Store, rates *ratings.Store) ht
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", handleHome(client))
 	// Côté anime
-		mux.HandleFunc("GET /collection", handleCollection(client, "anime", client.TopAnime, "Collection"))
+	mux.HandleFunc("GET /collection", handleCollection(client, "anime", client.TopAnime, "Collection"))
 	mux.HandleFunc("GET /anime/{id}", handleDetail(client.Anime))
 	mux.HandleFunc("GET /recherche", handleSearch(client, client.SearchAnime))
 
 	// Côté manga
-		mux.HandleFunc("GET /manga", handleCollection(client, "manga", client.TopManga, "Top manga"))
+	mux.HandleFunc("GET /manga", handleCollection(client, "manga", client.TopManga, "Top manga"))
 	mux.HandleFunc("GET /manga/{id}", handleDetail(client.Manga))
 	mux.HandleFunc("GET /manga/recherche", handleSearch(client, client.SearchManga))
 
@@ -27,6 +29,13 @@ func routes(client *api.Client, store *favorites.Store, rates *ratings.Store) ht
 	mux.HandleFunc("POST /favoris/{id}/supprimer", handleRemoveFavorite(store, ""))
 	mux.HandleFunc("POST /manga/favoris/{id}", handleAddFavorite(client.Manga, store))
 	mux.HandleFunc("POST /manga/favoris/{id}/supprimer", handleRemoveFavorite(store, "manga"))
+
+	// Personnages et staff
+	mux.HandleFunc("GET /anime/{id}/characters", handlePeople(func(ctx context.Context, id int) ([]models.Character, error) { return client.Characters(ctx, "", id) }))
+	mux.HandleFunc("GET /anime/{id}/staff", handlePeople(client.Staff))
+	mux.HandleFunc("GET /manga/{id}/characters", handlePeople(func(ctx context.Context, id int) ([]models.Character, error) {
+		return client.Characters(ctx, "manga", id)
+	}))
 
 	// Communauté (Jikan)
 	mux.HandleFunc("GET /anime/{id}/communaute", handleCommunity(client, ""))
