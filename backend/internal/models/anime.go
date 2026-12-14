@@ -64,7 +64,6 @@ type Anime struct {
 	Themes         []Named `json:"themes"`
 	Demographics   []Named `json:"demographics"`
 
-	// Champs remplis seulement pour les mangas.
 	Chapters  int     `json:"chapters"`
 	Volumes   int     `json:"volumes"`
 	Authors   []Named `json:"authors"`
@@ -78,7 +77,7 @@ type Anime struct {
 	} `json:"published"`
 	Serializations []Named `json:"serializations"`
 
-	// Kind vaut "manga" pour un manga et reste vide pour un anime.
+
 	Kind string `json:"kind,omitempty"`
 }
 
@@ -88,4 +87,26 @@ type AnimeList struct {
 
 type AnimeDetail struct {
 	Data Anime `json:"data"`
+}
+
+type Person struct {
+	ID     int    `json:"mal_id"`
+	Name   string `json:"name"`
+	Images Images `json:"images"`
+}
+
+type VoiceActor struct {
+	Person   Person `json:"person"`
+	Language string `json:"language"`
+}
+
+type Character struct {
+	Character   Person       `json:"character"`
+	Role        string       `json:"role"`
+	VoiceActors []VoiceActor `json:"voice_actors"`
+}
+
+type StaffMember struct {
+	Person    Person   `json:"person"`
+	Positions []string `json:"positions"`
 }
