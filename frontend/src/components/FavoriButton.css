@@ -1,0 +1,46 @@
+.favori {
+  margin: 0 0 20px;
+}
+
+.favori-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #456;
+  border-radius: 6px;
+  background: none;
+  color: #9ab;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.favori-btn:hover {
+  color: #f4a7bb;
+  border-color: #f4a7bb;
+}
+
+.favori-btn.actif {
+  color: #f4a7bb;
+  border-color: #f4a7bb;
+  background-color: rgba(244, 167, 187, 0.12);
+}
+
+.favori-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.favori-coeur {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.favori-erreur {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #e86a6a;
+}

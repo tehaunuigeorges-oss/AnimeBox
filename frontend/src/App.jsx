@@ -5,6 +5,7 @@ import AnimeDetail from "./pages/AnimeDetail";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import MangaDetail from "./pages/MangaDetail";
+import Footer from "./components/Footer"
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
         <Route path="/manga/:id" element={< MangaDetail/>} />
       </Routes>
+      <Footer />
     </>
   );
 }

@@ -1,0 +1,256 @@
+
+
+.detail-page {
+  position: relative;
+  font-family: system-ui, sans-serif;
+  color: #9ab;
+}
+
+.detail-message {
+  max-width: 950px;
+  margin: 80px auto;
+  padding: 0 16px;
+  color: #9ab;
+  font-family: system-ui, sans-serif;
+}
+
+
+
+.detail-backdrop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 460px;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 25%;
+  filter: blur(6px) brightness(0.55);
+
+  mask-image:
+    linear-gradient(to right, transparent, black 15%, black 85%, transparent),
+    linear-gradient(to bottom, black 40%, transparent);
+  mask-composite: intersect;
+
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, black 15%, black 85%, transparent),
+    linear-gradient(to bottom, black 40%, transparent);
+  -webkit-mask-composite: source-in;
+}
+
+
+
+.detail {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 200px 16px 0;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.detail-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+
+.detail-titre {
+  margin: 60px 0 4px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.detail-titre-jp {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: #9ab;
+}
+
+.detail-meta {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #cfd8dc;
+}
+
+.detail-studio {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.detail-studio strong {
+  color: #fff;
+}
+
+.detail-score {
+  margin: 0 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f4a7bb;
+}
+
+.detail-score span {
+  font-weight: 400;
+  color: #678;
+}
+
+.detail-synopsis {
+  margin: 0 0 20px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfd8dc;
+  white-space: pre-line; 
+}
+
+
+
+.detail-trailer-btn {
+  margin-bottom: 28px;
+  padding: 8px 16px;
+  border: 1px solid rgba(244, 167, 187, 0.5);
+  border-radius: 6px;
+  background: none;
+  color: #f4a7bb;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.detail-trailer-btn:hover {
+  background-color: rgba(244, 167, 187, 0.12);
+}
+
+.detail-trailer {
+  margin-bottom: 28px;
+  aspect-ratio: 16 / 9;
+  max-width: 640px;
+}
+
+.detail-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+}
+
+
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid #456;
+  margin-bottom: 16px;
+}
+
+.onglet {
+  padding: 0 0 6px;
+  margin-bottom: -1px; 
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: #f4a7bb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.onglet:hover {
+  color: #fff;
+}
+
+.onglet.actif {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.onglet-vide {
+  margin: 0;
+  font-size: 14px;
+  color: #678;
+}
+
+
+
+.detail-ligne {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.detail-label {
+  align-self: start;
+  padding-top: 6px;
+  border-bottom: 1px dotted #456;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #678;
+}
+
+.detail-texte {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9ab;
+}
+
+
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #283038;
+  color: #9ab;
+  font-size: 13px;
+}
+
+
+
+@media (max-width: 700px) {
+  .detail {
+    grid-template-columns: 1fr;
+    padding-top: 120px;
+    gap: 20px;
+  }
+
+  .detail-poster {
+    width: 160px;
+  }
+
+  .detail-titre {
+    margin-top: 0;
+  }
+
+  .detail-ligne {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
